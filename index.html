@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cosmic clock</title>
+<meta name="claude:search" content="An interactive cosmic clock that fits the 13.8 billion year history of the universe onto a 12-hour dial. Drag the rim, play all 12 hours, run past midnight into the future, or switch to dials for the first moments and for human history. The face shows a growing cosmic web, the Milky Way forming, or the Sun and Earth. Optional ticks and chimes. Dark wine red with cream and blue. Also known as a cosmic calendar or history of the universe timeline.">
+<meta name="description" content="All 13.8 billion years of the universe on one 12-hour clock you can drag, play and run into the future.">
+<meta property="og:type" content="website"><meta property="og:title" content="Cosmic clock">
+<meta property="og:description" content="All 13.8 billion years of the universe on one 12-hour clock you can drag, play and run into the future.">
+<meta property="og:url" content="https://malcolm1014.github.io/cosmic-clock/"><meta property="og:image" content="https://malcolm1014.github.io/cosmic-clock/preview.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#2b0810;--deep:#16040a;--mid:#4a1220;--latte:#fff8e7;--soft:#e3c3b8;--red:#f0573d;--blue:#86d6ff}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--latte);font:17px/1.5 Jost,Futura,"Century Gothic",sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.in{max-width:1240px;margin:auto}
+h1,h2,h3,p{margin:0}
+h1{font-weight:500;font-size:clamp(32px,4vw,50px);line-height:1.05}
+h2{font-weight:500;font-size:clamp(28px,3.2vw,42px);line-height:1.08;margin-bottom:12px;text-wrap:balance}
+h3{font-weight:600;font-size:18px;line-height:1.25}
+p{max-width:66ch}.soft{color:var(--soft)}
+.top{padding-top:clamp(16px,2.4vw,32px)}
+.top .in{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:0 clamp(24px,4vw,64px);align-items:center}
+.dial{position:relative;width:min(100%,88vh);aspect-ratio:1;margin:0 auto;grid-row:1/3;align-self:start}
+.dial canvas{position:absolute;left:14.5%;top:14.5%;width:71%;height:71%;border-radius:50%}
+.dial svg{position:absolute;inset:0;width:100%;height:100%;font-family:inherit}
+#rim{cursor:grab;touch-action:none}#rim:active{cursor:grabbing}
+.head{align-self:end;padding-bottom:18px}.head p{margin-top:10px}
+.panel{align-self:start}
+#time{font-size:clamp(46px,6vw,78px);line-height:1;font-weight:400;font-variant-numeric:tabular-nums}
+#ago{font-size:19px;margin-top:4px}
+#ev{min-height:6.2em;margin-top:12px}#ev p{color:var(--soft)}
+dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:10px 0 16px}
+dt{font-size:14px;line-height:1.25;color:var(--soft)}dd{margin:0;font-size:20px;font-weight:500;font-variant-numeric:tabular-nums}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+button,select,input[type=number]{font-family:inherit;font-size:16px;font-weight:500;line-height:1.2;color:var(--latte);background:var(--mid);border:0;border-radius:4px;min-height:44px;padding:8px 14px}
+button{cursor:pointer}button:hover{background:#651a2d}
+#play{background:var(--blue);color:#16040a;min-width:92px}#play:hover{background:#b4e6ff}
+[aria-pressed=true]{background:var(--latte);color:#2b0810}[aria-pressed=true]:hover{background:#fff}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--blue)}
+.dark{background:var(--deep)}.wine{background:var(--mid)}.pale{background:var(--latte);color:#2b0810}.pale .soft{color:#6d3a40}
+.ev{list-style:none;margin:28px 0 0;padding:0;columns:3 320px;column-gap:40px}
+.ev li{break-inside:avoid;margin-bottom:6px}
+.ev button{display:block;width:100%;text-align:left;background:none;padding:10px;margin-left:-10px;font-weight:400;line-height:1.4}
+.ev button:hover{background:var(--mid)}.ev button[aria-current=true]{background:var(--mid)}
+.ev b{display:block;font-weight:500;font-size:21px;color:var(--blue);font-variant-numeric:tabular-nums}
+.ev strong{display:block;font-weight:600;font-size:18px}.ev span{color:var(--soft)}
+.bars{margin:28px 0 0;padding:0;list-style:none}
+.bars li{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);gap:4px 20px;align-items:center;margin-bottom:14px}
+.tr{display:flex;align-items:center;gap:10px}.tr i{height:30px;background:var(--red);min-width:2px;flex:0 0 auto;max-width:calc(100% - 96px)}
+.tr b{font-weight:600;white-space:nowrap}
+.life{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px clamp(24px,5vw,72px);margin-top:36px}
+.big{font-size:clamp(34px,4.6vw,58px);line-height:1.1;font-weight:500;font-variant-numeric:tabular-nums}
+.pale input{background:#2b0810;width:110px}
+.mix{display:flex;margin:28px 0 14px;height:clamp(90px,14vw,170px)}
+.mix div{padding:12px 14px;font-size:clamp(24px,4vw,46px);font-weight:500;line-height:1}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 40px;margin-top:20px}
+.three p{margin-top:4px}
+.foot{font-size:15px}[hidden]{display:none!important}a{color:var(--blue)}
+@media(max-width:860px){.top .in{grid-template-columns:minmax(0,1fr)}.dial{grid-row:auto;width:min(100%,72vh);margin-bottom:14px}.head p{display:none}.head{padding-bottom:10px}.three,.life{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.bars li{grid-template-columns:minmax(0,1fr)}dd{font-size:18px}}
+</style></head><body>
+<main>
+<section class="band top"><div class="in">
+<div class="dial" id="dial"><canvas id="cv"></canvas>
+<svg id="face" viewBox="-500 -500 1000 1000" role="img" aria-label="Clock dial. One turn covers the whole history of the universe, from the Big Bang to now.">
+<g id="rimg"></g><g id="marks"></g><g id="hands"></g></svg></div>
+<div class="head"><h1>Cosmic clock</h1><p class="soft">All 13.8 billion years on one 12-hour dial. The Big Bang is at midnight, and so is right now. Drag the rim to move through time, and keep going past midnight to see what comes next.</p></div>
+<div class="panel">
+<div id="time"></div><div id="ago"></div>
+<div id="ev"><h3 id="evn"></h3><p id="evd"></p></div>
+<dl><div><dt>Temperature of space</dt><dd id="temp"></dd></div><div><dt>Size next to today</dt><dd id="size"></dd></div><div><dt>Light stretched by</dt><dd id="red"></dd></div></dl>
+<input type="range" id="scrub" min="0" max="1" step="any" aria-label="Position in cosmic history">
+<div class="row"><button id="play">Pause</button><button id="prev">Previous event</button><button id="next">Next event</button><button id="snd" aria-pressed="false">Sound off</button></div>
+<div class="row"><button id="all">Play all 12 hours</button><button id="last">Last minute, true speed</button><button id="past">Run past midnight</button></div>
+<div class="row" role="group" aria-label="Dial scale"><button id="mlin" aria-pressed="true">Even hours</button><button id="mlog" aria-pressed="false">Powers of ten</button><button id="mhum" aria-pressed="false">Human history</button></div>
+<div class="row" role="group" aria-label="Picture inside the dial"><button id="vweb" aria-pressed="true">Cosmic web</button><button id="vgal" aria-pressed="false">Milky Way</button><button id="vsun" aria-pressed="false">Sun and Earth</button></div>
+<div class="row" id="androw" role="group" aria-label="What Andromeda does" hidden><button id="ahit" aria-pressed="true">Andromeda merges</button><button id="amiss" aria-pressed="false">Andromeda misses</button></div>
+<p class="soft foot" id="note" style="margin-top:10px"></p>
+</div></div></section>
+
+<section class="band dark"><div class="in"><h2>What happened when</h2>
+<p class="soft">Pick any event to set the clock to it. The first six all fall within two seconds of midnight, so the powers-of-ten dial shows them best.</p>
+<ol id="list" class="ev"></ol></div></section>
+
+<section class="band pale"><div class="in"><h2>Our species arrives in the last second</h2>
+<p class="soft">One tick of the second hand is about 319,000 years. These bars show how long before midnight each thing happened, with the full width equal to one second.</p>
+<ul class="bars" id="bars"></ul>
+<div class="row"><button id="openhum">Open the human history dial</button></div>
+<div class="life"><div><h3><label for="birth">Your life so far, if you were born in</label> <input type="number" id="birth" min="1900" max="2026" value="1990" inputmode="numeric"></h3>
+<div class="big" id="life" style="margin-top:12px"></div><p class="soft" id="life2"></p></div>
+<div><h3>This clock is running now</h3><div class="big" id="tick" style="margin-top:12px"></div><p class="soft">is how far its hands have truly moved since you opened the page. A real second moves them about a tenth of a trillionth of a second.</p></div></div>
+</div></section>
+
+<section class="band wine"><div class="in"><h2>We understand 5% of what is inside</h2>
+<p class="soft">Contents of the universe today, by energy. Only the smallest block is made of atoms.</p>
+<div class="mix"><div style="width:4.9%;background:var(--blue)"></div><div style="width:26.2%;background:var(--red);color:#16040a">26.2%</div><div style="width:68.9%;background:var(--deep)">68.9%</div></div>
+<div class="three"><div><h3>Ordinary matter, 4.9%</h3><p class="soft">Every star, planet, gas cloud and person. Most of it is thin gas between galaxies.</p></div>
+<div><h3>Dark matter, 26.2%</h3><p class="soft">Seen only through its gravity. It built the web that galaxies formed along. No particle of it has been detected.</p></div>
+<div><h3>Dark energy, 68.9%</h3><p class="soft">Whatever is speeding up the expansion. Its cause is unknown.</p></div></div>
+<h2 style="margin-top:clamp(32px,5vw,60px)">Where the clock could be wrong</h2>
+<div class="three"><div><h3>The very start</h3><p class="soft">Known physics fails before about 10⁻⁴³ seconds. Inflation fits the evidence but has not been proven, and nobody knows whether there was a “before”.</p></div>
+<div><h3>The expansion rate</h3><p class="soft">Ancient light gives about 67 km/s per megaparsec. Many measurements of nearby galaxies give about 73. The gap is unexplained and could shift the age.</p></div>
+<div><h3>Dark energy may be changing</h3><p class="soft">Combined with other data, the DESI galaxy survey hints that dark energy is weakening. The strength of the hint depends on the data used, and it is not a confirmed discovery.</p></div></div>
+</div></section>
+
+<section class="band dark"><div class="in"><h2>After midnight</h2>
+<p class="soft">Let the clock run on at the same pace and this is what comes next. Pick one to see it on the dial.</p>
+<ol id="fut" class="ev"></ol>
+<p class="soft">Star-making ends in roughly 100 trillion years. This clock would have to tick for about ten more years to get there.</p>
+<h3 style="margin-top:44px">How it is worked out</h3>
+<p class="soft foot">Size, temperature and redshift are calculated live from a standard flat expansion model using Planck 2018 values: 67.66 km/s/Mpc, 31.1% matter and an age of 13.787 billion years, give or take 20 million. The picture is an illustration: random ripples pulled into a web by a simple approximation of gravity, not a map of real galaxies. The Milky Way, Andromeda and Sun pictures are illustrations too: the timing of the main events follows published estimates, but the paths, shapes and sizes are simplified. Times for early life, first stars and human origins are best estimates and still move as evidence improves.</p>
+<p class="foot" style="margin-top:12px">Sources: <a href="https://arxiv.org/abs/1807.06209">Planck 2018</a>, <a href="https://www.stsci.edu/contents/news-releases/2026/news-2026-107">farthest galaxy, STScI 2026</a>, <a href="https://arxiv.org/abs/2408.00064">Andromeda’s path, Sawala et al.</a>, <a href="https://arxiv.org/pdf/2504.01669">CosmoVerse review of the tensions</a>, <a href="https://www.nature.com/articles/s41586-022-04496-5">early Milky Way, Xiang and Rix</a>, <a href="https://arxiv.org/abs/2311.00035">age of the bar, Sanders et al.</a>, <a href="https://www.esa.int/Science_Exploration/Space_Science/Gaia/Galactic_crash_may_have_triggered_Solar_System_formation">Sagittarius passes, ESA</a>, <a href="https://arxiv.org/abs/1809.09116">Large Magellanic Cloud, Cautun et al.</a>, <a href="https://arxiv.org/abs/0801.4031">the Sun’s future, Schröder and Smith</a>, <a href="https://www.natureasia.com/en/info/press-releases/detail/9213">oldest cave art, Nature 2026</a></p>
+</div></section>
+</main>
+<script>
+{
+const $=i=>document.getElementById(i),T0=13.787e9,YR=3.15576e7,G=1e9,TAU=Math.PI*2;
+const L0=-43,L1=Math.log10(T0*YR),ago=y=>T0-y,FUT=1e10,END=T0+FUT,SEC=T0/43200;
+/* expansion model: t(a) by integrating da/(aH) */
+const H0=67.66/3.0857e19*YR,Or=9.1e-5,Om=.3111,Ol=1-Om-Or;
+const tab=[];{let a=1e-9,t=a*a/(2*H0*Math.sqrt(Or));const n=3000,d=Math.log(1/a)/n,f=a=>1/(H0*Math.sqrt(Or/a**4+Om/a**3+Ol));
+ tab.push([t,a]);for(let i=0;i<n;i++){const b=a*Math.exp(d);t+=d*(f(a)+4*f(a*Math.exp(d/2))+f(b))/6;a=b;tab.push([t,a])}
+ const k=T0/t;for(let i=0;i<400;i++){const b=a*Math.exp(.003);t+=.003*(f(a)+4*f(a*Math.exp(.0015))+f(b))/6;a=b;tab.push([t,a])}tab.forEach(r=>r[0]*=k)}
+function scale(t){if(t<=tab[0][0])return tab[0][1]*Math.sqrt(t/tab[0][0]);let l=0,h=tab.length-1;while(h-l>1){const m=l+h>>1;tab[m][0]>t?h=m:l=m}
+ const p=tab[l],q=tab[h],f=Math.log(t/p[0])/Math.log(q[0]/p[0]);return p[1]*(q[1]/p[1])**Math.min(1,f)}
+const g=a=>{const E=Om/a**3+Ol,m=Om/a**3/E,l=Ol/E;return 2.5*m/(m**(4/7)-l+(1+m/2)*(1+l/70))};
+const grow=a=>a*g(a)/g(1);
+
+const S=1/YR;
+const EV=[
+[1e-36*S,'Inflation, probably','Space may have doubled in size dozens of times in far less than a trillionth of a second. The leading idea, not yet proven.'],
+[1e-11*S,'Forces take their modern form','Particles gain mass from the Higgs field. This is close to the earliest moment colliders can recreate.'],
+[1e-5*S,'Protons and neutrons','The hot soup of quarks cools enough to lock into the particles that make up atoms.'],
+[180*S,'First atomic nuclei','Within minutes, fusion turns about a quarter of ordinary matter into helium. The rest stays mostly hydrogen.'],
+[51000,'Matter takes over','Matter now outweighs radiation, so gravity can start pulling structure together.'],
+[380000,'The first light we can see','Atoms form and the fog clears. That light still arrives from every direction as the cosmic microwave background.'],
+[.15*G,'First stars','Huge, hot and short-lived. The date is an estimate, somewhere around 100 to 200 million years in.'],
+[.28*G,'The farthest galaxy we know','MoM-z14, confirmed by the Webb telescope, shines from just 280 million years after the Big Bang.'],
+[.8*G,'The Milky Way’s oldest disc','Stars in the thick, puffy disc of our galaxy start forming about 13 billion years ago, while small galaxies are still falling in.'],
+[1*G,'The gas between galaxies clears','Starlight has stripped the electrons from nearly all the hydrogen between galaxies.'],
+[ago(10*G),'Peak star-making, and a big merger','Galaxies form stars at their fastest. Around now the young Milky Way swallows a smaller galaxy, Gaia-Enceladus.'],
+[7.7*G,'Expansion starts speeding up','Matter has thinned out enough for dark energy to win. Expansion had been slowing until now.'],
+[ago(8*G),'The Milky Way grows a bar','Stars near the centre settle into a long bar. This date is a best estimate and is still debated.'],
+[ago(5.7*G),'A dwarf galaxy crashes through','The Sagittarius dwarf makes the first of several passes. Bursts of star-making in the Milky Way line up with them.'],
+[ago(4.568*G),'The Sun is born','A cloud of gas and dust collapses. Two-thirds of cosmic history has already gone by.'],
+[ago(4.5*G),'Earth and Moon','Earth comes together. A collision with a Mars-sized body probably makes the Moon.'],
+[ago(3.48*G),'Life on Earth','The oldest widely accepted traces are microbes in Australian rock. Life may well have begun earlier.'],
+[ago(2.4*G),'Oxygen fills the air','Microbes that live on sunlight change the atmosphere for good.'],
+[ago(1.7*G),'Complex cells','Cells with a nucleus, the kind that make up plants, fungi and animals.'],
+[ago(.539*G),'The Cambrian explosion','Most major groups of animals appear in the fossil record within a geological moment.'],
+[ago(.47*G),'Plants reach land','Small moss-like plants begin to green the continents.'],
+[ago(.252*G),'The Great Dying','The worst mass extinction known removes most ocean species.'],
+[ago(.233*G),'Dinosaurs','They appear in the Triassic and last more than 160 million years.'],
+[ago(.066*G),'The asteroid','An impact in what is now Mexico ends the age of dinosaurs. Birds survive.'],
+[ago(6.5e6),'Our line splits from chimpanzees','Estimates run from about 6 to 7 million years ago, or later.'],
+[ago(3e5),'Homo sapiens','The oldest known fossils of our species come from Jebel Irhoud in Morocco.'],
+[ago(5200),'Writing','Recorded history begins in Mesopotamia and Egypt.'],
+[ago(417),'The telescope','Galileo turns one to the sky in 1609. Everything on this clock was learned since.'],
+[T0,'Now','The part we can see reaches 46.5 billion light years in every direction. There is certainly more beyond it.'],
+[ago(67800),'Oldest known cave art','A hand stencil on Muna, an island off Sulawesi in Indonesia. It is at least this old.','h'],
+[ago(6e4),'Main spread out of Africa','The ancestors of most people living outside Africa today leave in this wave. Smaller groups had left earlier.','h'],
+[ago(4e4),'The last Neanderthals','They vanish at about this time, but many people still carry a little of their DNA.','h'],
+[ago(11700),'The last ice age ends','The climate warms and settles, and the ice sheets shrink back.','h'],
+[ago(11500),'Göbekli Tepe','People who still hunt and gather raise huge carved stone pillars in what is now Turkey.','h'],
+[ago(10800),'Farming','Wheat and barley are planted in the Middle East. Farming also begins separately in several other places.','h'],
+[ago(4590),'The Great Pyramid','Built at Giza for the pharaoh Khufu. It stays the tallest building on Earth for more than 3,000 years.','h'],
+[ago(1909),'Rome at its largest','In 117 CE the empire stretches from Britain to the Persian Gulf.','h'],
+[ago(586),'Printing in Europe','Gutenberg develops his press around 1440. Movable type was already centuries old in China and Korea.','h'],
+[ago(257),'A better steam engine','James Watt patents his design in 1769, and industry starts to speed up.','h'],
+[ago(57),'People walk on the Moon','Apollo 11 lands in 1969. On the 12-hour clock that is less than a fifth of a millisecond ago.','h'],
+[ago(35),'The web opens up','The World Wide Web becomes available to the public in 1991.','h'],
+[T0+1e9,'Earth dries out','A slowly brightening Sun starts to drive away the oceans.','f'],
+[T0+2.4e9,'The Large Magellanic Cloud falls in','Our biggest companion galaxy probably merges with the Milky Way, though the date could be off by about a billion years.','f'],
+[T0+5.4e9,'The Sun starts to swell','The hydrogen in its core runs out, and it begins to grow into a red giant.','f'],
+[T0+7.59e9,'The Sun at its largest','About 250 times as wide as today. It probably swallows Earth, though some studies let Earth escape.','f'],
+[T0+7.75e9,'A white dwarf','The Sun sheds its outer layers. What is left is a hot, dense ember about the size of Earth.','f'],
+[END,'Andromeda, or not','By now there is about a 50% chance that Andromeda and the Milky Way have merged. Use the buttons to see either ending.','f']].sort((a,b)=>a[0]-b[0]);
+const VW=e=>e[3]==='h'?null:/Milky|dwarf galaxy|Magellanic|Andromeda|star-making/.test(e[1])?'gal':e[0]>=ago(4.6*G)&&e[0]!==T0?'sun':e[0]===T0?null:'web';
+const inHum=x=>x>=T0-SEC&&x<=T0;
+const ERA={lin:[[0,1,'First light','#5cb7e6'],[1,6,'Galaxies assemble','#a92f33'],[6,9.219,'Galaxies mature','#7d2030'],[9.219,10.3,'Sun, Earth','#f0573d'],[10.3,13.248,'Mostly microbes','#a92f33'],[13.248,13.787,'Animals','#86d6ff']],
+log:[[-43,-32,'Inflation?','#7d2030'],[-32,-5,'Quark soup','#f0573d'],[-5,1,'Particles','#a92f33'],[1,3.1,'Nuclei','#fff8e7'],[3.1,13.08,'Glowing plasma','#f0573d'],[13.08,15.67,'Dark ages','#5a1626'],[15.67,L1,'Stars','#86d6ff']],
+hum:[[319144,6e4,'Africa','#7d2030'],[6e4,11700,'Across the world','#a92f33'],[11700,5200,'Farming','#f0573d'],[5200,500,'Written history','#fff8e7'],[500,0,'Modern times','#86d6ff']],
+fut:[[0,1,'Life?','#86d6ff'],[1,5.4,'Earth without oceans','#a92f33'],[5.4,7.72,'Red giant Sun','#f0573d'],[7.72,10,'White dwarf','#fff8e7'],[10,13.787,'Beyond this clock','#4a1220']]};
+
+let t=EV.find(e=>e[1]==='The Sun is born')[0],m='lin',view='web',hit=true,lap=0,playing=false,rate=1/90,sel=null;
+const TAU0=50,HK=Math.log(1+SEC/TAU0),hu=y=>1-Math.log(1+Math.max(0,y)/TAU0)/HK;
+const top=()=>m==='lin'?END/T0:1;
+const u=(x=t)=>m==='log'?Math.max(0,Math.min(1,(Math.log10(Math.max(x*YR,1e-43))-L0)/(L1-L0))):m==='hum'?hu(T0-x):x/T0;
+const setU=v=>{v=Math.max(0,Math.min(top(),v));t=Math.abs(v-1)<1e-12?T0:m==='log'?10**(L0+v*(L1-L0))/YR:m==='hum'?T0-TAU0*(Math.exp((1-v)*HK)-1):v*T0};
+const active=()=>EV.filter(e=>m==='hum'?inHum(e[0]):e[3]!=='h'&&(m==='lin'||e[0]<=T0));
+
+/* number formats */
+const sup=n=>String(n).replace(/[-0-9]/g,c=>c==='-'?'⁻':'⁰¹²³⁴⁵⁶⁷⁸⁹'[c]);
+const sig=(x,n=3)=>Number(x.toPrecision(n)).toLocaleString('en-US',{maximumFractionDigits:3});
+const pow=x=>{let e=Math.floor(Math.log10(x)),m=x/10**e;if(m>=9.95){m=1;e++}return (m<1.05?'':m.toFixed(1)+' × ')+'10'+sup(e)};
+function years(y){if(y>=1e9)return (y/1e9).toFixed(2)+' billion years';if(y>=1e6)return sig(y/1e6)+' million years';if(y>=1)return sig(y)+(y<1.005?' year':' years');
+ const s=y*YR;if(s>=86400)return sig(s/86400)+' days';if(s>=3600)return sig(s/3600)+' hours';if(s>=60)return sig(s/60)+' minutes';if(s>=.01)return sig(s)+' seconds';return s>0?pow(s)+' seconds':'0 seconds'}
+function clock(x,ms){let s=x/T0*43200;const near=ms||s<60||Math.abs(43200-s)<60&&s<43200;const k=near?1000:1;s=Math.floor(s*k+1e-6);
+ const f=s%k;s=Math.floor(s/k);const h=Math.floor(s/3600)%12||12,p=n=>String(n).padStart(2,'0');
+ return h+':'+p(Math.floor(s/60)%60)+':'+p(s%60)+(near&&f?'.'+String(f).padStart(3,'0'):'')}
+
+/* face */
+const pt=(r,a)=>[(r*Math.sin(a)).toFixed(2),(-r*Math.cos(a)).toFixed(2)];
+const arc=(r,a,b,rev)=>rev?`M${pt(r,b)}A${r} ${r} 0 ${b-a>Math.PI?1:0} 0 ${pt(r,a)}`:`M${pt(r,a)}A${r} ${r} 0 ${b-a>Math.PI?1:0} 1 ${pt(r,b)}`;
+function face(){
+ let s='';lap=m==='lin'&&t>T0?1:0;ERA[lap?'fut':m].forEach(([x,y,n,c],i)=>{const f=v=>TAU*(m==='log'?(v-L0)/(L1-L0):m==='hum'?hu(v):v/13.787),a=f(x),b=f(y),q=(a+b)/2,low=q>Math.PI/2&&q<Math.PI*1.5;
+  const dark=['#86d6ff','#5cb7e6','#fff8e7','#f0573d'].includes(c);
+  s+=`<path d="${arc(466,a,b-.004)}" stroke="${c}" stroke-width="52" fill="none"/><path id="er${i}" d="${arc(low?475:457,a,b,low)}" fill="none"/><text font-size="26" font-weight="500" fill="${dark?'#16040a':'#fff8e7'}" text-anchor="middle"><textPath href="#er${i}" startOffset="50%">${n}</textPath></text>`});
+ s+=`<circle r="466" id="rim" fill="none" stroke="transparent" stroke-width="66"/>`;
+ $('rimg').innerHTML=s;s='';
+ if(m==='log'){for(let e=-43;e<=17;e++){const a=TAU*(e-L0)/(L1-L0),big=e%5===0;s+=`<path d="M${pt(434,a)}L${pt(big?414:426,a)}" stroke="#fff8e7" stroke-width="${big?4:2}"/>`;
+   if(big){const [x,y]=pt(384,a);s+=`<text x="${x}" y="${+y+8}" font-size="25" fill="#fff8e7" text-anchor="middle">10${sup(e)}</text>`}}}
+ else if(m==='hum'){for(const [y,l] of [[2e5,'200,000'],[1e5,'100,000'],[5e4,'50,000'],[2e4,'20,000'],[1e4,'10,000'],[5e3,'5,000'],[2e3,'2,000'],[1e3,'1,000'],[500,'500'],[200,'200'],[100,'100'],[0,'Now']]){const a=TAU*hu(y),[x,z]=pt(400-Math.abs(Math.sin(a))*l.length*6.2-Math.abs(Math.cos(a))*12,a);s+=`<path d="M${pt(434,a)}L${pt(412,a)}" stroke="#fff8e7" stroke-width="4"/><text x="${x}" y="${+z+8}" font-size="23" fill="#fff8e7" text-anchor="middle">${l}</text>`}}
+ else{for(let i=0;i<60;i++){const a=TAU*i/60,b=i%5===0;s+=`<path d="M${pt(434,a)}L${pt(b?410:424,a)}" stroke="#fff8e7" stroke-width="${b?6:2}"/>`}
+  for(let i=1;i<13;i++){const [x,y]=pt(379,TAU*i/12);s+=`<text x="${x}" y="${+y+15}" font-size="44" font-weight="500" fill="#fff8e7" text-anchor="middle">${i}</text>`}}
+ $('marks').innerHTML=s;
+ $('note').textContent=({log:'Each step around this dial is ten times longer than the one before, counted in seconds since the Big Bang. ',hum:'This dial stretches out the clock’s final second, about 319,000 years. The numbers are years ago, and recent times get more room. ',lin:lap?'This is the second time around, from now to 10 billion years ahead. ':'One hour is 1.15 billion years. '})[m]
+  +({web:m==='log'?'The picture is zoomed to fill the face.':lap?'The patch of universe has now outgrown the face.':'The patch of universe in the middle is drawn at its true size compared with today.',gal:'The Milky Way is seen from above. The Sun takes about 230 million years to go around once, so it has made about 20 trips.',sun:'Sizes are squeezed to fit, and Earth’s orbit is slowed down enormously.'})[view];
+ for(const k of['lin','log','hum'])$('m'+k).setAttribute('aria-pressed',m===k);
+ for(const k of['web','gal','sun'])$('v'+k).setAttribute('aria-pressed',view===k);
+ $('ahit').setAttribute('aria-pressed',hit);$('amiss').setAttribute('aria-pressed',!hit);$('androw').hidden=!(view==='gal'&&lap);
+ $('scrub').max=top()}
+const hand=(a,l,w,c,b=0)=>`<path d="M${pt(-b,a)}L${pt(l,a)}" stroke="#16040a" stroke-width="${w+7}" stroke-linecap="round" opacity=".6"/><path d="M${pt(-b,a)}L${pt(l,a)}" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/>`;
+
+/* universe patch */
+let seed=11;const rnd=()=>{seed=seed*16807%2147483647;return seed/2147483647};
+const P=[];{const M=[];for(let i=0;i<70;i++){const k=2+15*rnd()**1.4,th=TAU*rnd();M.push([k*Math.cos(th)*Math.PI,k*Math.sin(th)*Math.PI,TAU*rnd(),k**-1.25,Math.cos(th),Math.sin(th)])}
+ const n=136;let q=0;for(let i=0;i<n;i++)for(let j=0;j<n;j++){const x=((i+rnd()*.9)/n*2-1)*1.1,y=((j+rnd()*.9)/n*2-1)*1.1;let dx=0,dy=0;
+  for(const m of M){const v=m[3]*Math.sin(m[0]*x+m[1]*y+m[2]);dx+=v*m[4];dy+=v*m[5]}q+=dx*dx+dy*dy;P.push([x,y,dx,dy,rnd()])}
+ const k=.072/Math.sqrt(q/P.length);for(const p of P){p[2]*=k;p[3]*=k}}
+const cv=$('cv'),cx=cv.getContext('2d');let W=0;
+const spr=c=>{const e=document.createElement('canvas');e.width=e.height=64;const x=e.getContext('2d'),r=x.createRadialGradient(32,32,0,32,32,32);r.addColorStop(0,'#fff');r.addColorStop(.12,c+'cc');r.addColorStop(.4,c+'33');r.addColorStop(1,c+'00');x.fillStyle=r;x.fillRect(0,0,64,64);return e};
+const SB=spr('#86d6ff'),SL=spr('#ffd9a8');
+const mix=(a,b,f)=>a.map((v,i)=>Math.round(v+(b[i]-v)*f)),cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+function heat(T){const s=[[300,[22,4,10]],[800,[60,8,14]],[1800,[190,45,25]],[3000,[255,140,80]],[6000,[255,240,220]],[2e4,[195,225,255]]];
+ if(T<=300)return s[0][1];for(let i=1;i<s.length;i++)if(T<s[i][0])return mix(s[i-1][1],s[i][1],(T-s[i-1][0])/(s[i][0]-s[i-1][0]));return s[5][1]}
+function web(a){const c=W/2,R=c*(m==='log'?1:Math.max(a,.012)),T=2.7255/a,age=t/G;
+ cx.globalCompositeOperation='source-over';cx.fillStyle='#0d0206';cx.fillRect(0,0,W,W);
+ cx.save();cx.beginPath();cx.arc(c,c,R,0,TAU);cx.clip();
+ cx.fillStyle=`rgb(${heat(T)})`;cx.fillRect(0,0,W,W);
+ const D=grow(a),stars=cl((age-.1)/.9),dust=cl((3500-T)/3000);cx.globalCompositeOperation='lighter';
+ if(dust>0){const s=Math.max(1,W/440)*(.55+.45*(R/c)),old=cl((age-3)/9);
+  const cols=[mix([150,40,45],[120,190,255],stars),mix([130,35,40],[255,225,190],stars),mix([110,30,35],mix([130,200,255],[240,120,90],old),stars)];
+  for(let j=0;j<3;j++){cx.fillStyle=`rgba(${cols[j]},${(.4+.45*stars)*dust})`;for(let i=j;i<P.length;i+=3){const p=P[i],x=p[0]+p[2]*D,y=p[1]+p[3]*D;if(x*x+y*y<1.02)cx.fillRect(c+x*R,c+y*R,s,s)}}
+  if(stars>0){cx.globalAlpha=stars*.9;for(let i=5;i<P.length;i+=71){const p=P[i],x=p[0]+p[2]*D,y=p[1]+p[3]*D,z=W*(.012+.045*p[4]**5)*(.35+.65*R/c);cx.drawImage(p[4]>.25+.35*old?SB:SL,c+x*R-z/2,c+y*R-z/2,z,z)}cx.globalAlpha=1}
+ }
+ cx.restore();cx.globalCompositeOperation='source-over';
+ if(m!=='log'){cx.strokeStyle='rgba(255,248,231,.55)';cx.lineWidth=W/500;cx.beginPath();cx.arc(c,c,Math.max(0,R-W/900),0,TAU);cx.stroke()}}
+
+/* Milky Way: every star's place is worked out from the time alone, so it can run both ways */
+const sm=(x,a,b)=>{x=cl((x-a)/(b-a));return x*x*(3-2*x)},NOW=T0/G,gs=()=>(rnd()+rnd()+rnd()-1.5)*1.3;
+const CL=[];for(let i=0;i<9;i++)CL.push([TAU*(i/9+rnd()*.08),.4+.5*rnd(),1.1+2.4*rnd()]);
+const PIT=1/Math.tan(13*Math.PI/180),OM=TAU/.23;
+const star=(k,r,tb)=>({k,r,tb,th:TAU*rnd(),c:CL[Math.floor(rnd()*9)],ox:gs()*.09,oy:gs()*.09,er:.04+.62*rnd()**2.3,ea:TAU*rnd()});
+const GP=[];for(let i=0;i<6200;i++){const q=rnd();GP.push(q<.16?star(0,.02+.2*rnd()**1.4,.15+2.6*rnd()):q<.5?star(1,Math.min(.9,.04-.24*Math.log(1-.97*rnd())),.3+8*rnd()**1.7):q<.92?star(rnd()<.07?4:2,.17+.71*rnd()**.8,.6+8*rnd()**1.6):star(3,.1+.88*rnd(),.2+2*rnd()))}
+GP.sort((a,b)=>a.k-b.k);
+const SUN={k:1,r:.48,tb:0,th:1.1,c:CL[0],ox:0,oy:0,er:.34,ea:2,sun:1};
+const blob=(n,w)=>Array.from({length:n},()=>({x:gs()*w,y:gs()*w,r:.15+.75*rnd(),a:TAU*rnd(),l:rnd()}));
+const GE=blob(480,.13),SG=blob(300,.06),LM=blob(420,.16);
+const AN=Array.from({length:1900},()=>({r:Math.min(1.15,.03-.3*Math.log(1-.97*rnd())),th:TAU*rnd(),er:.04+.66*rnd()**2.3,ea:TAU*rnd(),b:rnd()}));
+const LCOL=['255,196,130','255,220,175','150,203,255','205,170,160','255,110,85'],LAL=[.6,.5,.75,.35,.95];
+let Z=1,mx=0,my=0;
+function place(p,y,o){
+ let r=p.r,x,z;if(!p.sun)r*=.45+.55*sm(y,1,9);
+ let th=p.th+OM*.48/Math.max(r,.09)*y;
+ if(p.k===3)th=p.th+y*.4;
+ else if(p.k&&!p.sun){const e=(p.k===1?.35:.85)*sm(y,3,7)*(1-.45*sm(y,NOW+1.8,NOW+3)),f=th+Math.log(r/.15)*PIT-OM*y;th-=e*Math.sin(4*f)/4*1.25}
+ const b=p.k===3||p.sun?0:sm(y,5.2,6.4)*(1-sm(r,.2,.32));
+ if(b>0){const w=OM*1.35*y,q=th-w,X=r*Math.cos(q)*(1+.7*b),Y=r*Math.sin(q)*(1-.5*b),c=Math.cos(w),s=Math.sin(w);x=X*c-Y*s;z=X*s+Y*c}else{x=r*Math.cos(th);z=r*Math.sin(th)}
+ const j=.75*(1-sm(y,3.4,7))+.2+.55*sm(y,NOW+1.8,NOW+3);x+=p.ox*j;z+=p.oy*j;
+ if(y<p.c[2]&&!p.sun){const f=sm(y,p.c[2]-.9,p.c[2]),d=p.c[1]*(1-.45*sm(y,.1,p.c[2])),a=p.c[0]+y*.7;x=(d*Math.cos(a)+p.ox)*(1-f)+x*f;z=(d*Math.sin(a)+p.oy)*(1-f)+z*f}
+ const e=hit?sm(y,NOW+7.2,NOW+9.2):0;if(e>0){const a=p.ea+y*1.5;x+=(p.er*Math.cos(a)*1.25-x)*e;z+=(p.er*Math.sin(a)-z)*e}
+ o[0]=mx+x*Z;o[1]=my+z*Z}
+function sagPath(y){const P=[NOW-5.7,NOW-1.9,NOW-1,NOW-.02,NOW+.8,NOW+1.5],A=[.95,.55,.5,.35,.2];if(y<P[0])return[(P[0]-y)*1.1+.3,2.2];
+ for(let i=0;i<5;i++)if(y<P[i+1]){const f=(y-P[i])/(P[i+1]-P[i]);return[.3+A[i]*Math.sin(Math.PI*f),2.2+(i+f)*3.6]}return[.3,20.2]}
+const say=(txt,x,y,sz=W/27,al='center')=>{cx.font=`500 ${Math.max(sz,13*W/cv.clientWidth)}px Jost,Futura,sans-serif`;cx.textAlign=al;cx.lineWidth=W/90;cx.lineJoin='round';cx.strokeStyle='#0d0206';cx.strokeText(txt,x,y);cx.fillStyle='#fff8e7';cx.fillText(txt,x,y)};
+function galaxy(a){const c=W/2,y=t/G,f=y-NOW,T=2.7255/a,o=[0,0],s=Math.max(1,W/370);
+ cx.globalCompositeOperation='source-over';cx.fillStyle=`rgb(${T>300?heat(T):[13,2,6]})`;cx.fillRect(0,0,W,W);
+ if(y<.1){if(T<1500)say('No stars yet',c,c*1.66);return}
+ Z=1-.38*sm(f,4.6,6);mx=my=0;let dx=0,dy=0;
+ if(f>4.6){if(hit){const q=f-7.2,d=q<0?3*(-q/2.2)**.75:.75*Math.abs(Math.sin(Math.PI*q/.9))*Math.exp(-q*1.7),n=.6+Math.max(0,q)*1.1;dx=d*Math.cos(n);dy=d*Math.sin(n)}else{const q=(f-7.5)*1.5;dx=q*.8+1.2;dy=q*.6-1.6}
+  const w=hit?1:1-sm(Math.hypot(dx,dy),2.4,3.6);mx=-dx*Z/2*w;my=-dy*Z/2*w}
+ cx.globalCompositeOperation='lighter';
+ const born=sm(y,.1,2.5),gl=(S,x,z,w,al)=>{cx.globalAlpha=al;cx.drawImage(S,c+x*c-w*c/2,c+z*c-w*c/2,w*c,w*c)};
+ gl(SL,mx,my,1.5*Z*born,.5*born);gl(SL,mx,my,.5*Z*born,.55*born);
+ const ell=hit?sm(f,7.2,9.2):0,dim=1-.45*sm(f,2,10);let last=-1,n=0;
+ for(const p of GP){if(p.tb>y)continue;const yo=p.k===2||p.k===4;if(p.k!==last){last=p.k;cx.fillStyle=`rgb(${yo&&ell>.5?'255,205,160':LCOL[p.k]})`}
+  place(p,y,o);cx.globalAlpha=LAL[p.k]*(yo?dim:1)*(Z<1&&!p.k?.45:1);const w=p.k===4?s*1.8:s;cx.fillRect(c+o[0]*c,c+o[1]*c,w,w);
+  if(p.k===2&&++n%7===0)gl(SB,o[0],o[1],(n%3?.13:.24)*Z,.17*dim*(1-ell))}
+ const dots=(B,col,al,g)=>{cx.fillStyle=`rgb(${col})`;cx.globalAlpha=al;for(const p of B){const q=g(p);cx.fillRect(c+(mx+q[0]*Z)*c,c+(my+q[1]*Z)*c,s,s)}};
+ const halo=(p,k)=>[p.r*Math.cos(p.a+y*k),p.r*Math.sin(p.a+y*k)],lerp=(a,b,f)=>[a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f];
+ if(y>1.7){const q=cl((y-1.7)/2.1),d=1.35*(1-q)**.6*Math.cos(q*7.5),e=sm(y,3.1,4.7);dots(GE,'255,150,125',.85-.5*e,p=>lerp([d*.62+p.x,d*.78+p.y],halo(p,.3),e))}
+ if(y>7){const e=sm(f,1,2.6);dots(SG,'255,235,190',.8-.5*e,p=>{const[r,h]=sagPath(y-p.l*.32*sm(y,8,10.5));return lerp([r*Math.cos(h)+p.x,r*Math.sin(h)+p.y],halo(p,.3),e)})}
+ if(f>.8){const q=cl((f-.8)/1.6),d=1.4*(1-q)**.7,h=4+q*4.5,e=sm(f,1.9,3.1);dots(LM,'170,215,255',.95-.55*e,p=>lerp([d*Math.cos(h)+p.x,d*Math.sin(h)+p.y],halo(p,.3),e))}
+ if(f>4.6){const X=mx+dx*Z,Y=my+dy*Z;gl(SL,X,Y,.6*Z*(1-ell*.6),.6);gl(SL,X,Y,1.7*Z,.35*(1-ell*.5));
+  for(let k=0;k<2;k++){cx.fillStyle=k&&ell<.5?'rgb(165,205,255)':'rgb(255,215,170)';cx.globalAlpha=.6;for(const p of AN){if((p.b>.55)!==!!k)continue;let h=p.th+OM*.5/Math.max(p.r,.1)*y;const g=h+Math.log(p.r/.15)*4-OM*.8*y;h-=.7*Math.sin(2*g)/2;const x=p.r*Math.cos(h),z=p.r*Math.sin(h)*.62,ea=p.ea+y*1.5,
+    q=lerp([X+(x*.8-z*.6)*Z,Y+(x*.6+z*.8)*Z],[mx+p.er*1.25*Math.cos(ea)*Z,my+p.er*Math.sin(ea)*Z],ell);cx.fillRect(c+q[0]*c,c+q[1]*c,s,s)}}
+ }
+ cx.globalAlpha=1;cx.globalCompositeOperation='source-over';
+ const sb=NOW-4.568;if(y>=sb-1e-9&&!(hit&&f>6.9)){cx.strokeStyle='#f0573d';cx.lineWidth=W/170;cx.lineCap='round';cx.beginPath();for(let i=24;i>=0;i--){place(SUN,Math.max(sb,y-i*.0035),o);cx.lineTo(c+o[0]*c,c+o[1]*c)}cx.stroke();
+  cx.fillStyle='#fff8e7';cx.beginPath();cx.arc(c+o[0]*c,c+o[1]*c,W/75,0,TAU);cx.fill();cx.strokeStyle='#f0573d';cx.lineWidth=W/200;cx.stroke();const rt=o[0]>.45;say('Sun',c+o[0]*c+(rt?-1:1)*W/45,c+o[1]*c-W/60,W/27,rt?'right':'left')}
+ if(f>5.6&&!(hit&&f>6.9)){const X=mx+dx*Z,Y=my+dy*Z;if(Math.hypot(X,Y)<.8)say('Andromeda',c+X*c,c+Y*c-.2*c)}
+ const cap=y<2.4?'Small galaxies merge':y<4.4?'Gaia-Enceladus falls in':y>5.3&&y<6.7?'A bar forms':y>7.7&&y<8.6?'Sagittarius dwarf passes':f>1.2&&f<2.9?'Large Magellanic Cloud':f>7.2&&hit?(f>9?'One merged galaxy':'Two galaxies merge'):f>8.6?'Andromeda moves on':'';
+ if(cap)say(cap,c,c*1.7)}
+
+/* Sun and Earth */
+const SR=[[-4.568,.9],[0,1],[3,1.2],[5.4,1.6],[6.6,2.4],[7.2,6],[7.45,20],[7.55,80],[7.59,256],[7.602,40],[7.62,11],[7.7,12],[7.715,60],[7.725,149],[7.735,.013],[10.1,.013]];
+const SC=[[-4.568,[255,226,160]],[5.4,[255,238,190]],[7.2,[255,170,90]],[7.59,[240,75,45]],[7.62,[255,160,80]],[7.725,[240,75,45]],[7.735,[205,232,255]],[10.1,[190,205,225]]];
+const tween=(L,x,g)=>{let i=0;while(i<L.length-2&&x>L[i+1][0])i++;return g(L[i][1],L[i+1][1],cl((x-L[i][0])/(L[i+1][0]-L[i][0])))};
+const ST=Array.from({length:170},()=>[rnd(),rnd(),rnd()]);
+function solar(a){const c=W/2,y=t/G,f=y-NOW,T=2.7255/a,disc=(x,z,r,col)=>{cx.fillStyle=col;cx.beginPath();cx.arc(x,z,r,0,TAU);cx.fill()};
+ cx.globalCompositeOperation='source-over';cx.globalAlpha=1;cx.fillStyle=`rgb(${T>300?heat(T):[13,2,6]})`;cx.fillRect(0,0,W,W);if(T>1500)return;
+ if(y>.1)for(const[x,z,b]of ST){cx.globalAlpha=(.25+.6*b)*cl(y);cx.fillStyle='#fff8e7';const w=W/500*(1+b);cx.fillRect(x*W,z*W,w,w)}cx.globalAlpha=1;
+ if(f<-4.568){cx.globalCompositeOperation='lighter';if(f>-5.4){cx.globalAlpha=sm(f,-5.4,-4.6)*.6;for(let i=0;i<14;i++){const w=c*(.5+ST[i][2]*.7);cx.drawImage(SL,c+(ST[i][0]-.5)*c*1.1-w/2,c+(ST[i][1]-.5)*c*.8-w/2,w,w)}cx.globalAlpha=1}cx.globalCompositeOperation='source-over';say(y<.1?'No stars yet':'The Sun is not born yet',c,c*1.66);return}
+ const OR=.62*c,rs=tween(SR,f,(p,q,k)=>p*(q/p)**k),wd=rs<.1,R=wd?c*.022:.62*c*(rs/215)**.33,col=tween(SC,f,(p,q,k)=>mix(p,q,k));
+ const young=1-sm(f,-4.568,-4.42);if(young>0){for(let i=0;i<46;i++){const q=ST[i][2];cx.globalAlpha=young*(.12+.6*q)*(1-i/60);cx.strokeStyle=q>.5?'#e8a070':'#a9503c';cx.lineWidth=c*.013;cx.beginPath();cx.arc(c,c,c*(.2+i*.0165),0,TAU);cx.stroke()}cx.globalAlpha=1}
+ cx.strokeStyle='rgba(255,248,231,.28)';cx.lineWidth=W/450;cx.beginPath();cx.arc(c,c,OR,0,TAU);cx.stroke();
+ if(f>7.725){const n=sm(f,7.725,8.3);cx.globalCompositeOperation='lighter';cx.globalAlpha=(1-n)*.8;const w=c*(.6+2*n),q=cx.createRadialGradient(c,c,w*.25,c,c,w*.55);q.addColorStop(0,'rgba(134,214,255,0)');q.addColorStop(.6,'rgba(134,214,255,.55)');q.addColorStop(.82,'rgba(240,87,61,.75)');q.addColorStop(1,'rgba(240,87,61,0)');cx.fillStyle=q;cx.fillRect(0,0,W,W);cx.globalAlpha=1;cx.globalCompositeOperation='source-over'}
+ const g=cx.createRadialGradient(c,c,R*.7,c,c,R*(wd?5:1.9));g.addColorStop(0,`rgba(${col},.75)`);g.addColorStop(1,`rgba(${col},0)`);cx.fillStyle=g;cx.fillRect(0,0,W,W);
+ const b=cx.createRadialGradient(c,c,0,c,c,R);b.addColorStop(0,`rgb(${mix(col,[255,255,255],.6)})`);b.addColorStop(.75,`rgb(${col})`);b.addColorStop(1,`rgb(${mix(col,[190,50,20],wd?0:.35)})`);disc(c,c,R,b);
+ if(f<7.585){const h=.75+TAU*y/2.4,x=c+OR*Math.cos(h),z=c+OR*Math.sin(h),r=c*.105,dry=sm(f,.5,1.6),melt=Math.max(1-sm(f,-4.5,-4.25),sm(f,6.8,7.5)),lf=sm(f,-.5,-.3)*(1-sm(f,.3,.9));
+  const sea=mix(mix(mix([70,110,120],[45,125,205],sm(f,-2.6,-2)),[176,120,84],dry),[235,80,35],melt),land=mix(mix(mix([125,95,75],[70,140,75],lf),[140,88,62],dry),[120,30,20],melt);
+  cx.save();cx.beginPath();cx.arc(x,z,r,0,TAU);cx.clip();cx.fillStyle=`rgb(${sea})`;cx.fillRect(x-r,z-r,2*r,2*r);cx.fillStyle=`rgb(${land})`;
+  for(const[p,q,w,v]of[[-.45,-.35,.42,.3],[-.2,.35,.24,.42],[.45,-.15,.34,.46],[.6,.55,.26,.18],[.1,-.85,.4,.14]]){cx.beginPath();cx.ellipse(x+p*r,z+q*r,w*r,v*r,p,0,TAU);cx.fill()}
+  const air=(1-dry)*(1-melt);if(air>0){cx.strokeStyle=`rgba(255,255,255,${.5*air})`;cx.lineWidth=r*.11;cx.lineCap='round';for(const[p,q,w]of[[-.6,-.05,.6],[0,.12,.7],[-.3,.72,.6],[.05,-.55,.5]]){cx.beginPath();cx.moveTo(x+p*r,z+q*r);cx.quadraticCurveTo(x+(p+w/2)*r,z+(q-.12)*r,x+(p+w)*r,z+q*r);cx.stroke()}}
+  cx.fillStyle='rgba(13,2,6,.55)';cx.beginPath();cx.arc(x,z,r*1.02,0,TAU);cx.arc(x-Math.cos(h)*r*.55,z-Math.sin(h)*r*.55,r*1.1,0,TAU,true);cx.fill('evenodd');cx.restore();
+  if(f>-4.5){const k=h*6;disc(x+Math.cos(k)*r*1.6,z+Math.sin(k)*r*1.6,r*.2,'#cdbfb4')}
+  if(melt<.6)say('Earth',x,z-r*1.35<W*.12?z+r*2.1:z-r*1.35)}
+ const cap=young>0?'Planets form in a disc of dust':f>.6&&f<2?'The oceans disappear':f>5.4&&f<7.3?'The Sun swells':f>=7.585&&f<7.73?'Earth is probably swallowed':f>=7.73?'White dwarf':'';if(cap)say(cap,c,wd?c*1.3:c*1.72)}
+function paint(a){if(!W)return;cx.globalAlpha=1;view==='gal'?galaxy(a):view==='sun'?solar(a):web(a)}
+
+function draw(){if(lap!==(m==='lin'&&t>T0?1:0))face();const a=scale(t),v=u(),A=TAU*v;paint(a);
+ let h;if(m!=='lin')h=hand(A,400,9,'#fff8e7',50);else{const s=t/T0*43200;h=hand(A,215,16,'#fff8e7',36)+hand(TAU*(s/3600%1),335,9,'#fff8e7',46);if(!playing||rate<1e-3)h+=hand(TAU*(s/60%1),365,4,'#f0573d',70)}
+ const [x,y]=pt(466,A);$('hands').innerHTML=h+`<circle r="17" fill="#fff8e7"/><circle r="7" fill="#f0573d"/><circle cx="${x}" cy="${y}" r="20" fill="#fff8e7" stroke="#16040a" stroke-width="6" pointer-events="none"/>`;
+ const sec=t*YR,rest=T0-t;$('time').textContent=m==='hum'?(rest<1?'Midnight':sig(rest/SEC*1000)+' ms left'):m==='log'&&sec<1e10?(!sec?'0 s':sec>=60?years(t):sec>=.01?sig(sec)+' s':pow(sec)+' s'):clock(t);
+ $('ago').textContent=rest<=-1?years(-rest)+' from now':rest<1?'Now, 13.79 billion years after the Big Bang':t<1e9?years(t)+' after the Big Bang':rest<1e6?years(rest)+' ago':years(rest)+' ago, '+(t/1e9).toFixed(2)+' billion after the Big Bang';
+ const T=2.7255/a,un=sec<1e-32;$('temp').textContent=un?'Unknown':T<1000?sig(T)+' K':T<1e6?sig(T,2)+' K':pow(T)+' K';
+ $('size').textContent=un?'Unknown':a>1.0005?a.toFixed(2)+'×':a>.9995?'Same':a>.0095?(a*100).toFixed(a<.1?1:0)+'%':'1/'+(1/a<1e6?sig(1/a,2):pow(1/a));
+ $('red').textContent=un?'Unknown':a>1.0005?'Not sent yet':1/a<1.0005?'None':1/a<1e6?(1/a<10?(1/a).toFixed(2):sig(1/a))+'×':pow(1/a)+'×';
+ const L=active();let i=-1;while(i<L.length-1&&L[i+1][0]<=t*(1+1e-12))i++;const e=L[i]||0;
+ if(e!==sel){sel=e;$('evn').textContent=e?e[1]:m==='hum'?'One second to midnight':'The Big Bang';$('evd').textContent=e?e[2]:m==='hum'?'Earlier kinds of human already live across Africa, Europe and Asia. Our own species is about to appear.':'Everything we can see starts out hot, dense and smaller than an atom. The clock starts here.';
+  document.querySelectorAll('.ev button').forEach(b=>EV[b.dataset.i]===e?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current'))}
+ $('scrub').value=v;$('scrub').setAttribute('aria-valuetext',$('ago').textContent)}
+
+let lastT=0,raf=0;
+/* sound: made in the browser, off until asked for */
+let ac=null,out=null,snd=false,lastC=0;
+const tone=(fr,len,vol,type='sine',at=0)=>{const n=ac.currentTime+at,o=ac.createOscillator(),q=ac.createGain();o.type=type;o.frequency.value=fr;q.gain.setValueAtTime(0,n);q.gain.linearRampToValueAtTime(vol,n+.004);q.gain.exponentialRampToValueAtTime(.0001,n+len);o.connect(q).connect(out);o.start(n);o.stop(n+len+.02)};
+const tickS=hi=>{if(snd&&!document.hidden){tone(hi?2100:1500,.035,.16,'triangle');tone(hi?520:390,.05,.12)}};
+const chime=e=>{if(!snd||document.hidden||!e||ac.currentTime-lastC<.09)return;lastC=ac.currentTime;
+ if(e[0]===T0){for(let i=0;i<3;i++)for(const[k,v]of[[1,.3],[2.4,.12],[3,.08]])tone(196*k,2.6/k**.5,v,'sine',i*.75);return}
+ const n=EV.indexOf(e),fr=262*2**([0,2,4,7,9][n%5]/12+Math.floor(n/5)%3);tone(fr,1.5,.22);tone(fr*2.76,.7,.07);tone(fr*5.4,.3,.03)};
+$('snd').onclick=async()=>{try{if(!ac){ac=new(window.AudioContext||window.webkitAudioContext)();out=ac.createGain();out.gain.value=.55;out.connect(ac.destination)}
+  snd=!snd;if(snd)await ac.resume()}catch{snd=false;ac=null;$('snd').textContent='Sound unavailable';return}
+ $('snd').textContent=snd?'Sound on':'Sound off';$('snd').setAttribute('aria-pressed',snd);if(snd&&sel)chime(sel)};
+const beat=()=>m==='lin'&&rate<1e-3?Math.floor(t/SEC+1e-6):Math.floor(u()*60+1e-6);
+
+function step(n){raf=0;if(!playing)return;const d=Math.max(0,Math.min(100,n-lastT))/1000,was=t,wb=beat(),ws=sel;lastT=n;
+ setU(u()+d*(m==='log'?1/70:m==='hum'?1/45:rate));if(was<T0&&t>=T0){t=T0;play(false)}else if(t>=END)play(false);
+ draw();const b=beat();if(sel!==ws)chime(sel);else if(b!==wb)tickS(b%5===0);if(playing)raf=requestAnimationFrame(step)}
+function play(p){playing=p;$('play').textContent=p?'Pause':'Play';if(p){if(t>=END||m!=='lin'&&t>=T0)setU(0);else if(t>=T0)rate=1/90;lastT=performance.now();if(!raf)raf=requestAnimationFrame(step)}}
+const go=x=>{play(false);t=x;draw()},setView=v=>{view=v;face();draw()},jump=e=>{const v=VW(e);if(v&&v!==view){view=v;t=e[0];face()}go(e[0]);chime(e)};
+const mode=k=>{m=k;if(k==='log')t=Math.min(T0,Math.max(t,1e-43/YR));if(k==='hum')t=Math.min(T0,Math.max(t,T0-SEC));rate=1/90;face();draw()};
+$('play').onclick=()=>{play(!playing);draw()};
+$('prev').onclick=()=>{const L=active();let i=L.length-1;while(i>=0&&L[i][0]>=t*(1-1e-12))i--;i<0?go(m==='hum'?T0-SEC:0):jump(L[i])};
+$('next').onclick=()=>{const e=active().find(e=>e[0]>t*(1+1e-12));e?jump(e):go(m==='lin'?END:T0)};
+$('all').onclick=()=>{mode('lin');t=0;play(true)};
+$('last').onclick=()=>{mode('lin');t=T0*(1-60/43200);rate=1/43200;play(true)};
+$('past').onclick=()=>{mode('lin');t=T0;if(view==='web')setView('gal');play(true)};
+for(const k of['lin','log','hum'])$('m'+k).onclick=()=>mode(k);
+for(const k of['web','gal','sun'])$('v'+k).onclick=()=>setView(k);
+$('ahit').onclick=()=>{hit=true;face();draw()};$('amiss').onclick=()=>{hit=false;face();draw()};
+$('scrub').oninput=e=>{play(false);setU(+e.target.value);draw()};
+{let on=false,pa=0;const an=e=>{const r=$('face').getBoundingClientRect();return Math.atan2(e.clientX-r.x-r.width/2,-(e.clientY-r.y-r.height/2))/TAU};
+ $('face').addEventListener('pointerdown',e=>{if(e.target.id!=='rim')return;on=true;$('face').setPointerCapture(e.pointerId);pa=an(e);play(false);let d=pa-u();d-=Math.round(d);if(Math.abs(d)>.03)setU((pa+1)%1+(t>T0?1:0));draw()});
+ $('face').addEventListener('pointermove',e=>{if(!on)return;const b=an(e);let d=b-pa;d-=Math.round(d);pa=b;setU(u()+d);draw()});
+ for(const n of['pointerup','pointercancel'])$('face').addEventListener(n,()=>on=false)}
+
+/* sections */
+const item=e=>`<li><button data-i="${EV.indexOf(e)}"><b>${e[0]*YR<1e6?'First instant':e[3]==='f'?clock(e[0]).slice(0,-3):clock(e[0])}</b><strong>${e[1]}</strong><span>${e[0]<1e9?years(e[0])+' after the Big Bang':e[0]===T0?'Today':e[0]>T0?years(e[0]-T0)+' from now':years(T0-e[0])+' ago'}. ${e[2]}</span></button></li>`;
+$('list').innerHTML=EV.filter(e=>e[3]!=='f').map(item).join('');$('fut').innerHTML=EV.filter(e=>e[3]==='f').map(item).join('');
+const show=()=>$('dial').scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+for(const id of['list','fut'])$(id).onclick=ev=>{const b=ev.target.closest('button');if(!b)return;const e=EV[b.dataset.i],w=e[0]<5e4?'log':e[3]==='h'?'hum':m==='hum'&&inHum(e[0])?'hum':'lin';if(w!==m)mode(w);jump(e);show()};
+$('openhum').onclick=()=>{mode('hum');t=T0-SEC;play(true);draw();show()};
+const TS=SEC;
+$('bars').innerHTML=[['Homo sapiens',3e5],['Main spread out of Africa',6e4],['Last ice age ends',11700],['Writing',5200],['Telescope',417],['First Moon landing',57]].map(([n,y])=>{const f=y/TS,m=f*1000;return `<li><span>${n}, ${y>=1e4?'about ':''}${y.toLocaleString('en-US')} years ago</span><div class="tr"><i style="width:${f*100}%"></i><b>${m>=10?m.toFixed(0):m.toFixed(1)} ms</b></div></li>`}).join('');
+const birth=$('birth');try{birth.value=localStorage.getItem('cosmic-birth')||1990}catch{}
+const life=()=>{const n=new Date().getFullYear()-birth.value;if(!birth.value||n<0||n>130){$('life').textContent='Enter a year';$('life2').textContent='Use a birth year from the last 130 years.';return}
+ const us=n/TS*1e6;$('life').textContent=Math.round(us)+' microseconds';$('life2').textContent=n?`A blink lasts about 300,000 microseconds, so it is around ${sig(3e5/us,2)} times longer than your life on this clock.`:'Barely started.';try{localStorage.setItem('cosmic-birth',birth.value)}catch{}};
+birth.max=new Date().getFullYear();birth.oninput=life;life();
+const t00=Date.now(),tick=()=>$('tick').textContent=((Date.now()-t00)/1000/(TS*YR)*1e12).toFixed(1)+' picoseconds';tick();setInterval(tick,1000);
+const ro=new ResizeObserver(()=>{const w=Math.round(cv.clientWidth*Math.min(2,devicePixelRatio||1));if(w&&w!==W){W=cv.width=cv.height=w;paint(scale(t))}});ro.observe(cv);
+const start=d=>{const had=d&&d.t>=0;if(had){t=d.t;m=d.m||(d.log?'log':'lin');view=d.view||'web';hit=d.hit!==false}face();if(had?d.playing:!matchMedia('(prefers-reduced-motion:reduce)').matches)play(true);draw()};
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({t,m,view,hit,playing}));hot?.ready?hot.ready(start):start(hot?.data);
+window.__cc={scale,clock,EV,T0,END,tab,set(o){play(false);if('m' in o)m=o.m;if('view' in o)view=o.view;if('hit' in o)hit=o.hit;if('t' in o)t=o.t;face();draw()},get:()=>({t,m,view,playing,lap})};
+}
+</script></body></html>
