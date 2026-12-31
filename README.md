@@ -1,9 +1,10 @@
 # Cosmic clock
 
-All 13.8 billion years of the universe on one 12-hour clock. The Big Bang is at midnight, and so is right now.
+An interactive article and small learning game: all 13.8 billion years of the universe on one 12-hour clock. The Big Bang is at midnight, and so is right now.
 
 **Live:** https://malcolm1014.github.io/cosmic-clock/
 
+- **The story:** ten short chapters that move the clock as you read, each with a challenge worth up to three stars, then a five-round timeline game. Progress stays in the reader's browser.
 - **Four dials:** even hours, powers of ten (the first moments), human history (the clock's final second), and real time.
 - **Three pictures you can turn and tilt:** the cosmic web, the Milky Way, and the Sun and Earth.
 - **Past midnight:** keep going for another 10 billion years, with Andromeda either merging or missing.

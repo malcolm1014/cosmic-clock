@@ -2,10 +2,10 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Cosmic clock</title>
-<meta name="claude:search" content="An interactive cosmic clock that fits the 13.8 billion year history of the universe onto a 12-hour dial, with a tiltable 3D picture of the Milky Way, cosmic web or Sun and Earth inside. Drag the rim, run past midnight, or switch to real time checked against a time server. Below are charts of how the universe changed, drawings with real examples, and a star chart for any place. Dark wine red with cream and blue. Also known as a cosmic calendar, planisphere or star map.">
-<meta name="description" content="All 13.8 billion years of the universe on one 12-hour clock you can drag, play and run into the future.">
+<meta name="claude:search" content="An interactive article and learning game built around a cosmic clock, which fits the 13.8 billion year history of the universe onto a 12-hour dial. Ten short chapters move the clock as you read, each with a challenge, then a timeline game. The clock also works alone, with a 3D Milky Way, real time, charts and a star map for any place. Dark wine red with cream and blue. Also known as a cosmic calendar or scrollytelling explainer.">
+<meta name="description" content="An interactive article and game: 13.8 billion years of the universe on one 12-hour clock.">
 <meta property="og:type" content="website"><meta property="og:title" content="Cosmic clock">
-<meta property="og:description" content="All 13.8 billion years of the universe on one 12-hour clock you can drag, play and run into the future.">
+<meta property="og:description" content="An interactive article and game: 13.8 billion years of the universe on one 12-hour clock.">
 <meta property="og:url" content="https://malcolm1014.github.io/cosmic-clock/"><meta property="og:image" content="https://malcolm1014.github.io/cosmic-clock/preview.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&display=swap">
@@ -78,9 +78,19 @@ summary{cursor:pointer;padding:10px 0;min-height:44px;color:var(--blue)}.scroll{
 @media(max-width:1000px){#stages{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:860px){.two,.skyg{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:480px){#stages{grid-template-columns:minmax(0,1fr)}.fields{grid-template-columns:1fr 1fr}.fields label:first-child{grid-column:1/3}}
+#story h2{font-size:clamp(34px,4.6vw,52px)}.st{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 clamp(24px,5vw,72px);margin-top:30px;align-items:start}
+#side{position:sticky;top:14px}#dslot{width:min(100%,68vh);aspect-ratio:1;margin:0 auto;border-radius:50%;box-shadow:inset 0 0 0 2px #4a1220}#dslot .dial{width:100%;margin:0}.dial.ph::before{display:none}
+#sread{text-align:center;margin-top:12px}#sread b{display:block;font-size:30px;line-height:1.1;font-weight:500}#dots{display:flex;justify-content:center;gap:2px;margin-top:4px}#dots a{width:28px;height:36px;display:grid;place-items:center}#dots a::before{content:"";width:12px;height:12px;border-radius:50%;box-shadow:inset 0 0 0 2px var(--soft)}#dots a.ok::before{background:var(--blue);box-shadow:none}#dots a.at::before{outline:2px solid var(--latte);outline-offset:3px}
+.cp{padding:0 0 clamp(56px,14vh,130px)}.cp h3{font-size:clamp(26px,2.8vw,34px);font-weight:500;line-height:1.1;margin-bottom:12px}.cp p{font-size:18px;line-height:1.55;margin-bottom:14px}
+.q{background:var(--latte);color:#2b0810;padding:20px;border-radius:6px;margin:20px 0}.q h4{margin:0 0 8px;font-size:20px;line-height:1.25;font-weight:600}.q p{font-size:16px;margin-bottom:10px}.q button{background:#4a1220;color:var(--latte)}.q button:hover{background:#651a2d}.q button:disabled{opacity:.55;cursor:default}.q .main{background:#c23a22}.q .main:hover{background:#a52f1a}.q .quiet{background:none;color:#4a1220;text-decoration:underline}.q .quiet:hover{background:#ecdcc4}
+.opts{display:grid;gap:8px}.opts button{text-align:left}.q .opts .yes{background:#1d5f86;opacity:1}.q .opts .no{background:#8a6a66;opacity:1}.q .res{font-weight:600;margin:12px 0 0}.res:empty{display:none}.q canvas{width:100%;border-radius:4px;background:#16040a;margin:4px 0 10px;touch-action:pan-y}.q select{background:#4a1220;width:100%}.q input[type=range]{accent-color:#c23a22}
+.ord{list-style:none;margin:0 0 10px;padding:0}.ord li{display:flex;align-items:center;gap:8px;padding:4px 0}.ord span{flex:1}.ord button{min-width:44px;padding:8px}.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:8px;align-items:center;margin-bottom:8px}
+.rev{border-top:2px solid var(--red);padding-top:16px}.go{background:var(--blue);color:#16040a;display:inline-block;text-decoration:none;font-weight:500;font-size:17px;border-radius:4px;padding:12px 18px;margin-top:14px}.go:hover{background:#b4e6ff}
+@media(max-width:860px){.st{grid-template-columns:minmax(0,1fr)}#side{top:0;z-index:5;background:var(--deep);display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:center;padding:8px 0;margin-bottom:18px}#dslot{width:min(48vw,34vh);margin:0}#sread{text-align:left;margin:0}#sread b{font-size:24px}#dots{justify-content:start;flex-wrap:wrap}#dots a{width:24px;height:30px}#side::after{content:"";position:absolute;left:-16px;right:-16px;bottom:-1px;height:2px;background:var(--mid)}.cp{scroll-margin-top:38vh}}
+@media(min-width:861px){.cp{scroll-margin-top:24px}}
 </style></head><body>
 <main>
-<section class="band top"><nav class="nav" aria-label="Sections"><a href="#exact">Exact time</a><a href="#events">Events</a><a href="#evolve">Charts</a><a href="#real">Real examples</a><a href="#sky">Your sky</a><a href="#future">The future</a></nav><div class="in">
+<section class="band top"><nav class="nav" aria-label="Sections"><a href="#story">The story</a><a href="#exact">Exact time</a><a href="#events">Events</a><a href="#evolve">Charts</a><a href="#real">Real examples</a><a href="#sky">Your sky</a><a href="#future">The future</a></nav><div class="in">
 <div class="dial" id="dial"><canvas id="cv"></canvas>
 <svg id="face" viewBox="-500 -500 1000 1000" role="img" aria-label="Clock dial. One turn covers the whole history of the universe, from the Big Bang to now.">
 <defs><radialGradient id="gb" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="500"><stop offset=".874" stop-color="#000" stop-opacity=".5"/><stop offset=".9" stop-color="#000" stop-opacity="0"/><stop offset=".93" stop-color="#fff" stop-opacity=".2"/><stop offset=".955" stop-color="#fff" stop-opacity="0"/><stop offset=".985" stop-color="#000" stop-opacity=".45"/></radialGradient>
@@ -89,7 +99,7 @@ summary{cursor:pointer;padding:10px 0;min-height:44px;color:var(--blue)}.scroll{
 <radialGradient id="gc" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="356"><stop offset=".78" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".7"/></radialGradient></defs>
 <circle r="399" fill="none" stroke="url(#gp)" stroke-width="86"/><circle r="356" fill="url(#gc)" pointer-events="none"/><circle r="355" fill="none" stroke="url(#gm)" stroke-width="5" transform="rotate(180)"/>
 <g id="rimg"></g><g id="marks"></g></svg><svg class="top2" viewBox="-500 -500 1000 1000" aria-hidden="true"><defs><linearGradient id="gm2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d9a79a"/><stop offset=".45" stop-color="#5a2430"/><stop offset="1" stop-color="#16040a"/></linearGradient><linearGradient id="gg" x1="0" y1="0" x2=".7" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".17"/><stop offset=".6" stop-color="#fff" stop-opacity="0"/></linearGradient></defs><g id="hands"></g><g id="glass" pointer-events="none"><path d="M-330 -120A351 351 0 0 1 190 -295C60 -230 -170 -150 -330 -120Z" fill="url(#gg)"/></g></svg></div>
-<div class="head"><h1>Cosmic clock</h1><p class="soft">All 13.8 billion years on one 12-hour dial. The Big Bang is at midnight, and so is right now. Drag the rim to move through time, and keep going past midnight to see what comes next. Drag the picture to turn it.</p></div>
+<div class="head"><h1>Cosmic clock</h1><p class="soft">All 13.8 billion years on one 12-hour dial. The Big Bang is at midnight, and so is right now. Drag the rim to move through time, and keep going past midnight to see what comes next. Drag the picture to turn it.</p><a class="go" id="startst" href="#story">Start the story</a></div>
 <div class="panel">
 <div id="time"></div><div id="ago"></div>
 <div id="ev"><h3 id="evn"></h3><p id="evd"></p></div>
@@ -105,6 +115,10 @@ summary{cursor:pointer;padding:10px 0;min-height:44px;color:var(--blue)}.scroll{
 </div></div></section>
 
 
+<section class="band dark" id="story"><div class="in"><h2>The universe in twelve hours</h2>
+<p style="font-size:20px;line-height:1.45">Squeeze 13.8 billion years into one turn of a clock, and you can feel how long everything took. This is that story, told by the clock itself. It moves as you read, and in each chapter it asks you something.</p>
+<p class="soft" style="margin-top:8px">About 15 minutes. Ten challenges, up to three stars each. Guess freely: wrong guesses are how the scale sinks in.</p>
+<div class="st"><aside id="side" aria-label="The clock"><div id="dslot"></div><div id="sread"><b class="num" id="srt"></b><span class="soft" id="sra"></span><div id="dots"></div><span class="soft" id="stot"></span></div></aside><div id="chs"></div></div></div></section>
 <section class="band wine" id="exact"><div class="in"><h2>The most exact time this page can show</h2>
 <div class="two"><div><div class="big num" id="utc">--:--:--.---</div><p id="utcd"></p><p class="soft" id="sync" role="status" style="margin-top:10px"></p><div class="row"><button id="resync">Check again</button></div></div>
 <dl class="scales" id="scales"></dl></div>
@@ -247,7 +261,7 @@ hum:[[319144,6e4,'Africa','#7d2030'],[6e4,11700,'Across the world','#a92f33'],[1
 fut:[[0,1,'Life?','#86d6ff'],[1,5.4,'Earth without oceans','#a92f33'],[5.4,7.72,'Red giant Sun','#f0573d'],[7.72,10,'White dwarf','#fff8e7'],[10,13.787,'Beyond this clock','#4a1220']]};
 
 /* detail drops while moving if the device cannot keep up */
-let qual=1,ema=16;const Q=()=>playing?qual:1;
+let qual=1,ema=16,tw=0,flying=false,guess=null,pins=[];const Q=()=>playing||flying?qual:1;
 let t=EV.find(e=>e[1]==='The Sun is born')[0],m='lin',view='web',hit=true,lap=0,playing=false,rate=1/90,sel=null;
 const TAU0=50,HK=Math.log(1+SEC/TAU0),hu=y=>1-Math.log(1+Math.max(0,y)/TAU0)/HK;
 const top=()=>m==='lin'?END/T0:1;
@@ -269,10 +283,11 @@ function clock(x,ms){let s=x/T0*43200;const near=ms||s<60||Math.abs(43200-s)<60&
 const pt=(r,a)=>[(r*Math.sin(a)).toFixed(2),(-r*Math.cos(a)).toFixed(2)];
 const arc=(r,a,b,rev)=>rev?`M${pt(r,b)}A${r} ${r} 0 ${b-a>Math.PI?1:0} 0 ${pt(r,a)}`:`M${pt(r,a)}A${r} ${r} 0 ${b-a>Math.PI?1:0} 1 ${pt(r,b)}`;
 function face(){
- let s='';lap=m==='lin'&&t>T0?1:0;(m==='now'?[[0,13.787,synced==='yes'?`Checked with a time server, within ${Math.max(1,Math.ceil(pErr))} ms`:'Your device’s own clock','#7d2030']]:ERA[lap?'fut':m]).forEach(([x,y,n,c],i)=>{const f=v=>TAU*(m==='log'?(v-L0)/(L1-L0):m==='hum'?hu(v):v/13.787),a=f(x),b=f(y),q=(a+b)/2,low=q>Math.PI/2&&q<Math.PI*1.5;
+ let s='';lap=m==='lin'&&t>T0?1:0;(guess?[[0,13.787,'Drag the hand to your guess','#7d2030']]:m==='now'?[[0,13.787,synced==='yes'?`Checked with a time server, within ${Math.max(1,Math.ceil(pErr))} ms`:'Your device’s own clock','#7d2030']]:ERA[lap?'fut':m]).forEach(([x,y,n,c],i)=>{const f=v=>TAU*(m==='log'?(v-L0)/(L1-L0):m==='hum'?hu(v):v/13.787),a=f(x),b=f(y),q=(a+b)/2,low=q>Math.PI/2&&q<Math.PI*1.5;
   const dark=['#86d6ff','#5cb7e6','#fff8e7','#f0573d'].includes(c);
-  s+=`<path d="${arc(466,a,b-.004)}" stroke="${c}" stroke-width="52" fill="none"/><path id="er${i}" d="${arc(low?475:457,a,b,low)}" fill="none"/><text font-size="26" font-weight="500" fill="${dark?'#16040a':'#fff8e7'}" text-anchor="middle"><textPath href="#er${i}" startOffset="50%">${n}</textPath></text>`});
+  s+=`<path d="${arc(466,a,b-.004)}" stroke="${c}" stroke-width="52" fill="none"/><path id="er${i}" d="${arc(low?475:457,a,b-.004,low)}" fill="none"/><text font-size="26" font-weight="500" fill="${dark?'#16040a':'#fff8e7'}" text-anchor="middle"><textPath href="#er${i}" startOffset="50%">${n}</textPath></text>`});
  s+=`<circle r="466" fill="none" stroke="url(#gb)" stroke-width="56" pointer-events="none"/><circle r="494" fill="none" stroke="url(#gm)" stroke-width="6"/><circle r="466" id="rim" fill="none" stroke="transparent" stroke-width="66"/>`;
+ for(const[T,n,c,k]of pins){const[x,y]=pt(466,TAU*(T/T0));s+=`<circle cx="${x}" cy="${y}" r="31" fill="${c}" stroke="#16040a" stroke-width="5"/><text x="${x}" y="${+y+9}" font-size="26" font-weight="600" fill="${k}" text-anchor="middle">${n}</text>`}
  $('rimg').innerHTML=s;s='';
  if(m==='log'){for(let e=-43;e<=17;e++){const a=TAU*(e-L0)/(L1-L0),big=e%5===0;s+=`<path d="M${pt(434,a)}L${pt(big?414:426,a)}" stroke="#fff8e7" stroke-width="${big?4:2}"/>`;
    if(big){const [x,y]=pt(384,a);s+=`<text x="${x}" y="${+y+8}" font-size="25" fill="#fff8e7" text-anchor="middle">10${sup(e)}</text>`}}}
@@ -309,7 +324,7 @@ function web(a){const c=W/2,R=c*(m==='log'?1:Math.max(a,.012)),T=2.7255/a,age=t/
  const D=grow(a),kx=Math.sin(yaw)*.5,ky=(sn-.6157)*.6,stars=cl((age-.1)/.9),dust=cl((3500-T)/3000);cx.globalCompositeOperation='lighter';
  if(dust>0){const qq=Q(),s=Math.max(1,W/390)*(.55+.45*(R/c))*qq**.4,old=cl((age-3)/9);
   const cols=[mix([150,40,45],[120,190,255],stars),mix([130,35,40],[255,225,190],stars),mix([110,30,35],mix([130,200,255],[240,120,90],old),stars)];
-  for(let j=0;j<3;j++){cx.fillStyle=`rgba(${cols[j]},${(.4+.45*stars)*dust})`;for(let i=j;i<P.length;i+=3*qq){const p=P[i],x=p[0]+p[2]*D+p[5]*kx,y=p[1]+p[3]*D+p[5]*ky;if(x*x+y*y<1.02)cx.fillRect(c+x*R,c+y*R,s,s)}}
+  for(let j=0;j<3;j++){cx.fillStyle=`rgba(${cols[j]},${(.4+.45*stars)*dust*cl(W/390,.35,1)})`;for(let i=j;i<P.length;i+=3*qq){const p=P[i],x=p[0]+p[2]*D+p[5]*kx,y=p[1]+p[3]*D+p[5]*ky;if(x*x+y*y<1.02)cx.fillRect(c+x*R,c+y*R,s,s)}}
   if(stars>0){cx.globalAlpha=stars*.9;for(let i=5;i<P.length;i+=71){const p=P[i],x=p[0]+p[2]*D+p[5]*kx,y=p[1]+p[3]*D+p[5]*ky,z=W*(.012+.045*p[4]**5)*(.35+.65*R/c);cx.drawImage(p[4]>.25+.35*old?SB:SL,c+x*R-z/2,c+y*R-z/2,z,z)}cx.globalAlpha=1}
  }
  cx.restore();cx.globalCompositeOperation='source-over';
@@ -380,7 +395,7 @@ const ST=Array.from({length:170},()=>[rnd(),rnd(),rnd()]);
 function solar(a){const c=W/2,y=t/G,f=y-NOW,T=2.7255/a,disc=(x,z,r,col)=>{cx.fillStyle=col;cx.beginPath();cx.arc(x,z,r,0,TAU);cx.fill()};
  cx.globalCompositeOperation='source-over';cx.globalAlpha=1;cx.fillStyle=`rgb(${T>300?heat(T):[13,2,6]})`;cx.fillRect(0,0,W,W);if(T>1500)return;
  if(y>.1)for(const[x,z,b]of ST){cx.globalAlpha=(.25+.6*b)*cl(y);cx.fillStyle='#fff8e7';const w=W/500*(1+b);cx.fillRect(x*W,z*W,w,w)}cx.globalAlpha=1;
- if(f<-4.568){cx.globalCompositeOperation='lighter';if(f>-5.4){cx.globalAlpha=sm(f,-5.4,-4.6)*.6;for(let i=0;i<14;i++){const w=c*(.5+ST[i][2]*.7);cx.drawImage(SL,c+(ST[i][0]-.5)*c*1.1-w/2,c+(ST[i][1]-.5)*c*.8-w/2,w,w)}cx.globalAlpha=1}cx.globalCompositeOperation='source-over';say(y<.1?'No stars yet':'The Sun is not born yet',c,c*1.66);return}
+ if(f<-4.5681){cx.globalCompositeOperation='lighter';if(f>-5.4){cx.globalAlpha=sm(f,-5.4,-4.6)*.6;for(let i=0;i<14;i++){const w=c*(.5+ST[i][2]*.7);cx.drawImage(SL,c+(ST[i][0]-.5)*c*1.1-w/2,c+(ST[i][1]-.5)*c*.8-w/2,w,w)}cx.globalAlpha=1}cx.globalCompositeOperation='source-over';say(y<.1?'No stars yet':'The Sun is not born yet',c,c*1.66);return}
  const OR=.62*c,rs=tween(SR,f,(p,q,k)=>p*(q/p)**k),wd=rs<.1,R=wd?c*.022:.62*c*(rs/215)**.33,col=tween(SC,f,(p,q,k)=>mix(p,q,k));
  const young=1-sm(f,-4.568,-4.42);if(young>0){for(let i=0;i<46;i++){const q=ST[i][2];cx.globalAlpha=young*(.12+.6*q)*(1-i/60);cx.strokeStyle=q>.5?'#e8a070':'#a9503c';cx.lineWidth=c*.013;cx.beginPath();cx.ellipse(c,c,c*(.2+i*.0165),c*(.2+i*.0165)*ci,0,0,TAU);cx.stroke()}cx.globalAlpha=1}
  cx.strokeStyle='rgba(255,248,231,.28)';cx.lineWidth=W/450;cx.beginPath();cx.ellipse(c,c,OR,OR*ci,0,0,TAU);cx.stroke();const hE=.75+TAU*y/2.4+yaw,far=Math.sin(hE)<0;if(far)earth();
@@ -428,7 +443,7 @@ const beat=()=>m==='lin'&&rate<1e-3?Math.floor(t/SEC+1e-6):Math.floor(u()*60+1e-
 function step(n){raf=0;if(!playing)return;const d=Math.max(0,Math.min(100,n-lastT))/1000,was=t,wb=beat(),ws=sel;ema=.88*ema+.12*Math.min(120,Math.max(0,n-lastT));if(ema>22&&qual<5){qual++;ema=17}lastT=n;
  setU(u()+d*(m==='log'?1/70:m==='hum'?1/45:rate));if(was<T0&&t>=T0){t=T0;play(false)}else if(t>=END)play(false);
  draw();const b=beat();if(sel!==ws)chime(sel);else if(b!==wb)tickS(b%5===0);if(playing)raf=requestAnimationFrame(step)}
-function play(p){if(p&&m==='now'){m='lin';t=0;face()}playing=p;$('play').textContent=p?'Pause':'Play';if(p){if(t>=END||m!=='lin'&&t>=T0)setU(0);else if(t>=T0)rate=1/90;lastT=performance.now();if(!raf)raf=requestAnimationFrame(step)}}
+function play(p){cancelAnimationFrame(tw);flying=false;if(p)guess=null;if(p&&m==='now'){m='lin';t=0;face()}playing=p;$('play').textContent=p?'Pause':'Play';if(p){if(t>=END||m!=='lin'&&t>=T0)setU(0);else if(t>=T0)rate=1/90;lastT=performance.now();if(!raf)raf=requestAnimationFrame(step)}}
 const go=x=>{play(false);t=x;draw()},setView=v=>{view=v;face();draw()},jump=e=>{const v=VW(e);if(v&&v!==view){view=v;t=e[0];face()}go(e[0]);chime(e)};
 const mode=k=>{m=k;if(k==='log')t=Math.min(T0,Math.max(t,1e-43/YR));if(k==='now'){play(false);t=T0}if(k==='hum')t=Math.min(T0,Math.max(t,T0-SEC));rate=1/90;face();draw()};
 $('play').onclick=()=>{play(!playing);draw()};
@@ -442,11 +457,11 @@ for(const k of['web','gal','sun'])$('v'+k).onclick=()=>setView(k);
 $('ahit').onclick=()=>{hit=true;face();draw()};$('amiss').onclick=()=>{hit=false;face();draw()};
 const turn=()=>{ci=Math.cos(inc);sn=Math.sin(inc);cw=Math.cos(yaw);sw=Math.sin(yaw);$('tilt').value=inc*180/Math.PI;if(!playing)draw()};$('tilt').oninput=e=>{inc=e.target.value*Math.PI/180;turn()};
 $('scrub').oninput=e=>{play(false);setU(+e.target.value);draw()};
-{const F=$('dial');let hold=null;F.style.touchAction='pan-y';F.addEventListener('pointerdown',e=>{const r=F.getBoundingClientRect(),d=Math.hypot(e.clientX-r.x-r.width/2,e.clientY-r.y-r.height/2)/r.width;if(d<.35){hold=[e.clientX,e.clientY];try{F.setPointerCapture(e.pointerId)}catch{}}});
+{const F=$('dial');let hold=null;F.style.touchAction='pan-y';F.addEventListener('pointerdown',e=>{const r=F.getBoundingClientRect(),d=Math.hypot(e.clientX-r.x-r.width/2,e.clientY-r.y-r.height/2)/r.width;if(d<.35&&!guess){hold=[e.clientX,e.clientY];try{F.setPointerCapture(e.pointerId)}catch{}}});
  F.addEventListener('pointermove',e=>{const r=F.getBoundingClientRect(),gx=(e.clientX-r.x)/r.width-.5,gy_=(e.clientY-r.y)/r.height-.5;$('glass').setAttribute('transform',`rotate(${(gx*16).toFixed(1)}) translate(${(-gx*22).toFixed(1)} ${(-gy_*22).toFixed(1)})`);if(!hold)return;yaw-=(e.clientX-hold[0])*.008;if(e.pointerType!=='touch')inc=cl(inc-(e.clientY-hold[1])*.006,0,1.48);hold=[e.clientX,e.clientY];turn()});
  for(const n of['pointerup','pointercancel'])F.addEventListener(n,()=>hold=null)}
 {let on=false,pa=0;const an=e=>{const r=$('face').getBoundingClientRect();return Math.atan2(e.clientX-r.x-r.width/2,-(e.clientY-r.y-r.height/2))/TAU};
- $('face').addEventListener('pointerdown',e=>{if(e.target.id!=='rim'||m==='now')return;on=true;$('face').setPointerCapture(e.pointerId);pa=an(e);play(false);let d=pa-u();d-=Math.round(d);if(Math.abs(d)>.03)setU((pa+1)%1+(t>T0?1:0));draw()});
+ $('face').addEventListener('pointerdown',e=>{if(e.target.id!=='rim'||m==='now'||guess)return;pins=[];on=true;$('face').setPointerCapture(e.pointerId);pa=an(e);play(false);let d=pa-u();d-=Math.round(d);if(Math.abs(d)>.03)setU((pa+1)%1+(t>T0?1:0));draw()});
  $('face').addEventListener('pointermove',e=>{if(!on)return;const b=an(e);let d=b-pa;d-=Math.round(d);pa=b;setU(u()+d);draw()});
  for(const n of['pointerup','pointercancel'])$('face').addEventListener(n,()=>on=false)}
 
@@ -561,10 +576,10 @@ const altaz=(b,L,la)=>{const h=L-b.ra,s=si(b.de)*si(la)+co(b.de)*co(la)*co(h);re
 const bvC=b=>{const s=[[-.3,[155,190,255]],[0,[205,222,255]],[.4,[255,250,240]],[.7,[255,238,200]],[1.1,[255,205,140]],[1.6,[255,150,95]],[2,[255,120,80]]];return tween(s,b,(p,q,k)=>mix(p,q,k))};
 const CT=[['London',51.5,-.1],['New York',40.7,-74],['Miami',25.8,-80.2],['Chicago',41.9,-87.6],['Denver',39.7,-105],['Los Angeles',34.1,-118.2],['Mexico City',19.4,-99.1],['São Paulo',-23.6,-46.6],['Cairo',30,31.2],['Lagos',6.5,3.4],['Nairobi',-1.3,36.8],['Cape Town',-33.9,18.4],['Delhi',28.6,77.2],['Singapore',1.35,103.8],['Tokyo',35.7,139.7],['Sydney',-33.9,151.2]];
 $('city').innerHTML='<option value="">My own spot</option>'+CT.map((c,i)=>`<option value="${i}">${c[0]}</option>`).join('');
-let own=false,la=40,lo=Math.max(-180,Math.min(180,-new Date().getTimezoneOffset()/4)),guess=true,sel2=null,O2=[];
-try{const s=JSON.parse(localStorage.getItem('cosmic-place'));if(s&&Math.abs(s[0])<=90&&Math.abs(s[1])<=180){[la,lo]=s;guess=false}}catch{}
+let own=false,la=40,lo=Math.max(-180,Math.min(180,-new Date().getTimezoneOffset()/4)),rough=true,sel2=null,O2=[];
+try{const s=JSON.parse(localStorage.getItem('cosmic-place'));if(s&&Math.abs(s[0])<=90&&Math.abs(s[1])<=180){[la,lo]=s;rough=false}}catch{}
 const putPl=()=>{$('lat').value=+la.toFixed(2);$('lon').value=+lo.toFixed(2);const i=CT.findIndex(c=>c[1]===la&&c[2]===lo);$('city').value=i<0?'':i};putPl();
-const savePl=()=>{guess=false;if(!own)sel2=null;try{localStorage.setItem('cosmic-place',JSON.stringify([la,lo]))}catch{}skyDraw()};
+const savePl=()=>{rough=false;if(!own)sel2=null;try{localStorage.setItem('cosmic-place',JSON.stringify([la,lo]))}catch{}skyDraw()};
 $('city').onchange=e=>{const c=CT[e.target.value];if(c){la=c[1];lo=c[2];putPl();savePl()}};
 $('lat').oninput=$('lon').oninput=()=>{const a=$('lat').valueAsNumber,b=$('lon').valueAsNumber;if(Math.abs(a)<=90&&Math.abs(b)<=180){la=a;lo=b;$('city').value='';savePl()}else $('placen').textContent='Latitude runs from −90 to 90, and longitude from −180 to 180.'};
 const skyMs=()=>nowMs()+$('hrs').value*36e5+$('days').value*864e5;
@@ -592,7 +607,7 @@ function skyDraw(){const ms=skyMs(),{o,J,T}=bodies(ms),L=md36(280.46061837+360.9
  $('pd').textContent=wh+(s.k==='star'?`${s.ly>300?'About ':''}${s.ly>300?Math.round(s.ly/10)*10:s.ly} light years away. ${s.ly<yr-1?`The light you see left ${s.ly>300?'around':'in about'} ${Math.round(yr-(s.ly>300?Math.round(s.ly/10)*10:s.ly))}, ${((s.ly)/SEC*1000).toPrecision(2)} thousandths of a second ago on the cosmic clock.`:''}`:s.k==='moon'?`${Math.round(s.lit*100)}% lit and ${s.el<180?'growing':'shrinking'}. Its light takes about 1.3 seconds to reach you.`:s.k==='sun'?'Its light left about 8.3 minutes ago.':`${s.r.toFixed(2)} times the Sun–Earth distance away. Its light left ${Math.round(s.r*8.317)} minutes ago.`);
  $('up').textContent=up.sort((a,b)=>a.v-b.v).slice(0,14).map(b=>`${b.n} (${Math.round(b.al)}° ${dir(b.az)})`).join(', ')+'.';
  $('skyt').textContent=new Date(ms).toLocaleString('en-US',{dateStyle:'full',timeStyle:'short'})+' on your device’s time zone. '+(sun.al>0?'The Sun is up there, so stars are drawn but could not be seen.':sun.al>-12?'It is twilight there.':'It is dark there.');
- $('placen').textContent=guess?'A rough guess from your time zone. Pick a city or type your own numbers. They stay in this browser.':'Saved in this browser only.';
+ $('placen').textContent=rough?'A rough guess from your time zone. Pick a city or type your own numbers. They stay in this browser.':'Saved in this browser only.';
  const hv=+$('hrs').value,dv=+$('days').value,sg=v=>v>0?v+' later':v<0?-v+' earlier':'now';$('hrsv').textContent=sg(hv);$('daysv').textContent=sg(dv);
  /* planets from above */
  const W2=ov.width,k=W2/2,d2=W2/(ov.clientWidth||W2),f=r=>Math.sqrt(r/33)*k;ox.fillStyle='#0d0206';ox.fillRect(0,0,W2,W2);let g=k*.24;ox.drawImage(SL,k-g/2,k-g/2,g,g);
@@ -610,9 +625,123 @@ $('back').innerHTML=lbar([['The Moon',1.28/YR,'1.3 seconds'],['The Sun',499/YR,'
 /* sections */
 const item=e=>`<li><button data-i="${EV.indexOf(e)}"><b>${e[0]*YR<1e6?'First instant':e[3]==='f'?clock(e[0]).slice(0,-3):clock(e[0])}</b><strong>${e[1]}</strong><span>${e[0]<1e9?years(e[0])+' after the Big Bang':e[0]===T0?'Today':e[0]>T0?years(e[0]-T0)+' from now':years(T0-e[0])+' ago'}. ${e[2]}</span></button></li>`;
 $('list').innerHTML=EV.filter(e=>e[3]!=='f').map(item).join('');$('fut').innerHTML=EV.filter(e=>e[3]==='f').map(item).join('');
-const show=()=>$('dial').scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+const show=()=>document.querySelector('.top').scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
 for(const id of['list','fut'])$(id).onclick=ev=>{const b=ev.target.closest('button');if(!b)return;const e=EV[b.dataset.i],w=e[0]<5e4?'log':e[3]==='h'?'hum':m==='hum'&&inHum(e[0])?'hum':'lin';if(w!==m)mode(w);jump(e);show()};
 $('openhum').onclick=()=>{mode('hum');t=T0-SEC;play(true);draw();show()};
+
+/* ---- the story: an article that drives the clock, with a challenge in each chapter ---- */
+let SV={};try{SV=JSON.parse(localStorage.getItem('cosmic-story'))||{}}catch{}
+if(typeof SV!=='object'||Array.isArray(SV))SV={};const keep=()=>{try{localStorage.setItem('cosmic-story',JSON.stringify(SV))}catch{}};
+const calm=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
+function fly(T,v,md='lin'){play(false);guess=null;$('dial').style.touchAction='pan-y';if(m!==md)mode(md);view=v;const a=u(),b=u(T),s=performance.now(),ms=calm()?0:Math.min(2200,700+3000*Math.abs(b-a));flying=true;face();
+ const f=n=>{const k=ms?cl((n-s)/ms):1,e=k*k*(3-2*k);if(k<1){setU(a+(b-a)*e);draw();tw=requestAnimationFrame(f)}else{flying=false;t=T;draw()}};tw=requestAnimationFrame(f)}
+const at=n=>EV.find(e=>e[1]===n)[0],mins=(a,b)=>Math.abs(a-b)/SEC/60,span=q=>q<1?'less than a minute':q<59.5?Math.round(q)+' minute'+(Math.round(q)===1?'':'s'):(h=>h.replace(/\.0$/,'')+(h==='1.0'?' hour':' hours'))((q/60).toFixed(1));
+/* a guess made on the dial: anywhere on the face works, and so does the slider */
+function startGuess(o){pins=[];fly(o.from,'web');flying=false;cancelAnimationFrame(tw);t=o.from;guess=o;$('dial').style.touchAction='none';face();draw()}
+const CHP=[
+{id:'start',h:'Midnight',b:`<p>The clock starts at midnight with everything we can see packed into a space smaller than an atom. It was unimaginably hot, and it was expanding. Nobody knows what set it off, or whether “before” means anything.</p><p>It cooled as it grew. Within a few minutes of real time, the first protons and neutrons had joined up to make the centres of atoms. The dial has switched to powers of ten here, because on an ordinary clock face all of this is squashed against midnight.</p>`,
+ sc:()=>fly(at('First atomic nuclei'),'web','log'),q:'Those first three minutes: how long do they last on our 12-hour clock?',k:'pick',o:['About a second','About as long as a blink','Billions of times shorter than a blink'],a:2,
+ r:`<p>On this clock, three real minutes last about 18 trillionths of a second. One tick of the second hand covers 319,000 years. The most dramatic part of the story is over before the clock can even twitch.</p>`},
+{id:'fog',h:'One second past',b:`<p>For the next 380,000 years the universe was a glowing fog. It was too hot for whole atoms, so loose electrons were everywhere, and light could not go far without bumping into one.</p><p>Then it cooled past a certain point. Electrons settled into atoms, the fog cleared, and light flew free. On our clock it is just over one second past midnight.</p>`,
+ sc:()=>fly(at('The first light we can see'),'web','log'),q:'Cool the universe until light can cross it',k:'fog',
+ r:`<p>The fog cleared at about 3,000 kelvin, a little hotter than the wire in an old light bulb. That light is still arriving from every direction. Space has stretched it about 1,100 times since, from an orange glow into faint microwaves. It is the oldest light anyone can see.</p>`},
+{id:'gravity',h:'Quarter past twelve',b:`<p>With the fog gone, the universe went dark. There was gas everywhere, and nothing to light it. But it was not perfectly even. Some places held slightly more dark matter, an invisible substance that outweighs ordinary matter about five to one.</p><p>Gravity did the rest. Gas slid toward the dense spots, piled up, and grew hot. By around 12:08 the first stars were burning.</p>`,
+ sc:()=>fly(at('The farthest galaxy we know')*1.6,'gal'),q:'Build three stars',k:'grav',
+ r:`<p>Clumps that sit too close together have to share their gas, and that happens in the real universe too. The big winners became galaxies, strung along threads of dark matter. By 12:15 there was already a bright one, MoM-z14, the farthest galaxy anyone has confirmed.</p>`},
+{id:'laps',h:'The city of stars',b:`<p>Our own galaxy, the Milky Way, was built from smaller ones. Around quarter past three it swallowed one called Gaia-Enceladus, whose stars still drift among ours. Later its middle stretched into a bar, and spiral arms wrapped around it.</p><p>Everything in it orbits the centre, including the Sun. One lap takes about 230 million years. Drag the picture to look at the galaxy from the side.</p>`,
+ sc:()=>fly(T0,'gal'),q:'How many laps has the Sun finished since it was born?',k:'pick',o:['About 2','About 20','About 2,000'],a:1,x:'Watch it happen',xf:()=>{fly(at('The Sun is born'),'gal');cancelAnimationFrame(tw);flying=false;t=at('The Sun is born');rate=1/90;play(true)},
+ r:`<p>About 20. The last time the Sun was on this side of the galaxy, the first dinosaurs were appearing. On our clock, one lap takes 12 minutes.</p>`},
+{id:'sun',h:'A star called the Sun',b:`<p>Every star you can see in the night sky belongs to the Milky Way, and stars come and go. Ours formed from a cloud of gas and dust, and some of that dust had been made inside older stars that exploded. The leftovers became Earth.</p><p>So when did it happen? The labels on the clock are hidden. Trust your gut.</p>`,
+ sc:()=>startGuess({id:'sun',from:0,T:at('The Sun is born')}),q:'Set the clock to the birth of the Sun',k:'dial',lim:[15,45,120],view:'sun',
+ r:`<p>The Sun was born at 8:01, with two-thirds of the story already told. Earth followed about four minutes later. If you guessed much earlier, that is natural. It is easy to feel that the universe began with us.</p>`},
+{id:'life',h:'Two and a half hours of slime',b:`<p>Life got going early. The oldest widely accepted traces date from about nine o’clock, within an hour of Earth forming. After that, for a very long time, living things were almost all too small to see.</p><p>They were not idle. Some of them learned to live on sunlight, and the oxygen they gave off changed the whole planet.</p>`,
+ sc:()=>fly(at('Life on Earth'),'sun'),q:'Put these in order, earliest first',k:'order',o:['Oxygen fills the air','Complex cells','The Cambrian explosion','Plants reach land','Dinosaurs'],
+ n:{'Complex cells':'Cells with a nucleus','The Cambrian explosion':'Most kinds of animal appear','Dinosaurs':'The first dinosaurs'},
+ r:`<p>Oxygen came at 9:55 and cells with a nucleus at 10:31. Animals did not spread until 11:32. Dinosaurs arrived at 11:48 and the asteroid struck at 11:57. More than four-fifths of the story of life is microbes.</p>`},
+{id:'us',h:'The last tick',b:`<p>It is now three and a half minutes to midnight. The dinosaurs are gone, except for the birds. Small mammals spread into the space they left. In Africa, one line of apes begins to walk upright.</p><p>Everything we call history has to fit into what is left.</p>`,
+ sc:()=>fly(at('The asteroid'),'sun'),q:'How long before midnight does our own species appear?',k:'pick',o:['About a minute','About ten seconds','About one second'],a:2,after:()=>fly(T0-3e5,'sun','hum'),
+ r:`<p>About one second. The clock is now showing just that second, spread around the whole dial. Writing begins 16 thousandths of a second before midnight, and people walk on the Moon less than a fifth of a thousandth before it. A long human life lasts about a quarter of a thousandth of a second.</p>`},
+{id:'light',h:'Looking back',b:`<p>If everything happened so long ago, how can anyone know? Because light is slow. When you look at something far away, you see it as it was when its light set out. A telescope is a kind of time machine that only looks backward.</p><p>You can do this without one. Betelgeuse, the orange star in Orion, and the smudge of the Andromeda galaxy can both be seen with the naked eye.</p>`,
+ sc:()=>fly(T0,'web'),q:'What was happening here when each light set out?',k:'pair',o:[['Betelgeuse','Printing was new in Europe'],['Centre of the Milky Way','An ice age was under way'],['Andromeda galaxy','Our species did not exist yet'],['Galaxy M87','The dinosaurs had not long been gone']],
+ r:`<p>Betelgeuse’s light is about 500 years old, though its distance is uncertain. Light from the centre of our galaxy took 27,000 years, Andromeda’s took 2.5 million and M87’s took 55 million. Astronomers can go back almost to the start by looking far enough.</p>`},
+{id:'beat',h:'Keeping time',b:`<p>A clock is only something that repeats, plus something that counts. The steadier the beat, the better the clock. Atomic clocks count waves that make caesium atoms react, and there are 9,192,631,770 of those in every second.</p><p>People are clocks too, just not very good ones.</p>`,
+ sc:()=>{fly(T0,'web');cancelAnimationFrame(tw);flying=false;mode('now')},q:'Be the clock: tap once a second',k:'beat',
+ r:`<p>A quartz watch takes a day or two to drift by a second. NIST-F4, a caesium clock in Colorado, would take about 140 million years. We know the age of the universe far less well, to within about 20 million years. On our 12-hour face, that is about a minute either way.</p>`},
+{id:'after',h:'After midnight',b:`<p>The clock does not stop at now. The Sun is slowly getting brighter, and one day that will be too much for Earth. Much later the Sun will swell into a red giant, then shrink to a white dwarf the size of a planet.</p><p>The dial has started a second lap, with midnight as today. One more guess.</p>`,
+ sc:()=>startGuess({id:'after',from:T0+1,T:at('Earth dries out'),f:1}),q:'Set the clock to when Earth starts losing its oceans',k:'dial',lim:[20,60,150],view:'sun',
+ r:`<p>At about 12:52, roughly a billion years from now. The Sun itself lasts until about 6:44. And by 8:42 there is an even chance that the Milky Way will have merged with Andromeda. Nobody can say which way it goes, so choose your own ending:</p><div class="row"><button data-end="1">Watch them merge</button><button data-end="0">Watch them miss</button></div>`}];
+const starTxt=n=>n+(n===1?' star':' stars'),SVGS=n=>`<span aria-label="${starTxt(n)} out of 3">${'★'.repeat(n)}${'☆'.repeat(3-n)}</span>`;
+$('chs').innerHTML=CHP.map((c,i)=>`<article class="cp" id="ch-${c.id}" data-i="${i}"><h3>${c.h}</h3>${c.b}<div class="q"><h4>${c.q}</h4><div class="pl"></div><p class="res" role="status"></p><div class="row ctl"><button class="quiet" data-skip>Just tell me</button></div></div><div class="rev" hidden>${c.r}</div></article>`).join('')+
+`<article class="cp" id="ch-end" data-i="10"><h3>Midnight again</h3><p>That is the whole story so far: a flash, a long building of stars and galaxies, a planet full of microbes, and in the last instant, someone to look up and work it out.</p><p id="tally"></p><div class="q"><h4>Now play it from memory</h4><p>Five moments from the story, in a random order. Set the clock to each one. Up to 100 points a round.</p><div id="gm"><div class="row"><button class="main" id="gmgo">Start the game</button></div></div><p class="res" id="gmr" role="status"></p></div><p>The clock is yours now. Below are the charts, the star map and the rest of the evidence.</p><div class="row"><button id="again">Clear my stars and start over</button></div></article>`;
+$('dots').innerHTML=CHP.map(c=>`<a href="#ch-${c.id}" data-c="${c.id}"></a>`).join('');
+const el=(c,s)=>$('ch-'+c.id).querySelector(s);
+function tally(){const n=CHP.reduce((a,c)=>a+(SV[c.id]||0),0),d=CHP.filter(c=>c.id in SV).length;$('stot').textContent=`${n} of 30 stars`;for(const a of $('dots').children){const c=CHP.find(q=>q.id===a.dataset.c);a.classList.toggle('ok',c.id in SV);a.setAttribute('aria-label',c.h+(c.id in SV?', '+starTxt(SV[c.id]):', not done yet'))}
+ $('tally').textContent=d<10?`You have finished ${d} of 10 chapters and earned ${starTxt(n)}.`:`You earned ${n} of 30 stars. ${n>=26?'You think in billions of years.':n>=17?'You have a good feel for deep time.':'The scale fools nearly everyone. Try a few again and see what has stuck.'}`;
+ $('startst').textContent=d&&d<10?'Continue the story':'Start the story'}
+function done(c,n,msg,live=true){if(live){SV[c.id]=Math.max(SV[c.id]||0,n);keep();if(snd&&n)[0,4,7].slice(0,n).forEach((k,i)=>tone(392*2**(k/12),.7,.18,'sine',i*.12))}
+ el(c,'.res').innerHTML=(n?SVGS(n)+' ':'')+msg;el(c,'.rev').hidden=false;const x=el(c,'.ctl');x.innerHTML='<button class="quiet" data-redo>Try again</button>';tally()}
+const PL={
+pick(c,box){box.innerHTML=(c.x?`<div class="row" style="margin:0 0 10px"><button data-x>${c.x}</button></div>`:'')+`<div class="opts">${c.o.map((o,i)=>`<button data-o="${i}">${o}</button>`).join('')}</div>`;let tries=0;
+ box.onclick=e=>{const b=e.target.closest('button');if(!b)return;if('x' in b.dataset)return c.xf();const i=+b.dataset.o;tries++;if(i===c.a){b.className='yes';box.querySelectorAll('[data-o]').forEach(q=>q.disabled=true);done(c,Math.max(1,4-tries),tries===1?'Right first time.':'That’s it.');c.after?.()}else{b.className='no';b.disabled=true;el(c,'.res').textContent='Not that one. Have another go.'}}},
+dial(c,box){const id='gs-'+c.id;box.innerHTML=`<p>Drag anywhere on the clock, or use this slider.</p><label for="${id}" class="soft" style="color:#4a1220">Your guess: <b class="num" data-g>–</b></label><input type="range" id="${id}" min="0" max="1" step="any" value="0"><div class="row"><button class="main" data-ok disabled>Lock in my guess</button></div>`;
+ const r=box.querySelector('input'),ok=box.querySelector('[data-ok]');c.live=()=>{r.value=c.f?(t-T0)/FUT:t/T0;box.querySelector('[data-g]').textContent=clock(t).replace(/\..*/,'');ok.disabled=false};
+ r.oninput=()=>{if(!guess||guess.id!==c.id)c.sc();t=c.f?T0+1+r.value*(FUT-1):r.value*T0;draw();c.live()};
+ ok.onclick=()=>{const T=at(c.id==='sun'?'The Sun is born':'Earth dries out'),q=mins(t,T),n=c.lim.findIndex(l=>q<=l),my=t;ok.disabled=r.disabled=true;reveal(my,T,c.view);done(c,n<0?0:3-n,`You were ${span(q)} ${my<T?'early':'late'} on the clock, which is ${years(Math.abs(my-T))}.`)}},
+order(c,box){let L=c.o.slice();do{L.sort(()=>Math.random()-.5)}while(L.every((x,i)=>x===c.o[i]));let tries=0;const nm=x=>c.n[x]||x;
+ const rd=(f,mk)=>{box.innerHTML=`<ol class="ord">${L.map((x,i)=>`<li><button data-u="${i}" aria-label="Move ${nm(x)} earlier" ${i?'':'disabled'}>↑</button><button data-d="${i}" aria-label="Move ${nm(x)} later" ${i<4?'':'disabled'}>↓</button><span>${nm(x)}${mk?` <b>${x===c.o[i]?'in place':'not here'}</b>`:''}</span></li>`).join('')}</ol><div class="row"><button class="main" data-ok>Check the order</button></div>`;if(f)box.querySelector(f)?.focus()};rd();
+ box.onclick=e=>{const b=e.target.closest('button');if(!b)return;if('ok' in b.dataset){tries++;const g=L.filter((x,i)=>x===c.o[i]).length;if(g===5){box.innerHTML=`<ol class="ord">${L.map(x=>`<li><span><b class="num">${clock(at(x)).slice(0,-3)}</b> ${nm(x)}</span></li>`).join('')}</ol>`;done(c,Math.max(1,4-tries),'All five in order.');fly(at('Dinosaurs'),'sun')}else{rd('[data-ok]',1);el(c,'.res').textContent=`${g} of 5 in place.`}return}
+  const i=+(b.dataset.u??b.dataset.d),j='u' in b.dataset?i-1:i+1;[L[i],L[j]]=[L[j],L[i]];rd(`[data-${'u' in b.dataset?'u':'d'}="${j}"]:not(:disabled)`)}},
+pair(c,box){const S=c.o.map(x=>x[1]).sort(()=>Math.random()-.5);let tries=0;box.innerHTML=c.o.map(([a],i)=>`<div class="pair"><label for="pr${i}">${a}</label><select id="pr${i}"><option value="">Choose…</option>${S.map(s=>`<option>${s}</option>`).join('')}</select></div>`).join('')+'<div class="row"><button class="main" data-ok>Check</button></div>';
+ box.querySelector('[data-ok]').onclick=e=>{const Z_=[...box.querySelectorAll('select')];if(Z_.some(s=>!s.value)){el(c,'.res').textContent='Choose one for each first.';return}tries++;const g=Z_.filter((s,i)=>s.value===c.o[i][1]);if(g.length===4){Z_.forEach(s=>s.disabled=true);e.target.disabled=true;done(c,Math.max(1,4-tries),'All four matched.')}else el(c,'.res').textContent=`${g.length} of 4 are right. Nearer things have younger light.`}},
+fog(c,box){box.innerHTML=`<p>Pick a temperature, then send a beam of light.</p><canvas role="img" aria-label="A box of particles that a beam of light tries to cross"></canvas><label for="fgt">Temperature: <b class="num" data-t></b></label><input type="range" id="fgt" min="0" max="1" step="0.01" value="0"><div class="row"><button class="main" data-ok>Send the light</button></div>`;
+ const v=box.querySelector('canvas'),x=v.getContext('2d'),r=box.querySelector('input'),ok=box.querySelector('[data-ok]'),T=()=>Math.round(1e4*.1**r.value/50)*50,A=Array.from({length:34},()=>[rnd(),rnd(),TAU*rnd()]);let tries=0,path=null,s0=0,win=false;
+ const paintF=n=>{const w=v.clientWidth;if(!w)return;const d=Math.min(2,devicePixelRatio||1);if(v.width!==Math.round(w*d)){v.width=Math.round(w*d);v.height=Math.round(w*d*.5)}const W1=v.width,H1=v.height,K=T(),free=cl((K-2700)/900);
+  x.fillStyle=`rgb(${mix([30,6,14],[205,104,62],free)})`;x.fillRect(0,0,W1,H1);for(const[a,b,h]of A){const X=a*W1,Y=b*H1,R1=H1*.036;x.fillStyle='#f0573d';x.strokeStyle='#2b0810';x.lineWidth=d;x.beginPath();x.arc(X,Y,R1,0,TAU);x.fill();x.stroke();const e=R1*(2+free*7),q=h+(calm()?0:n/900*(1+free));x.fillStyle='#86d6ff';x.beginPath();x.arc(X+Math.cos(q)*e,Y+Math.sin(q*(1+free*.3))*e,R1*.5,0,TAU);x.fill();x.stroke()}
+  if(path){const k=calm()?1:cl((n-s0)/1500),L=(path.length-1)*k;x.lineWidth=5*d;x.lineCap=x.lineJoin='round';for(const[col,lw]of[['#16040a',8*d],['#fff8e7',4*d]]){x.strokeStyle=col;x.lineWidth=lw;x.beginPath();path.forEach((p,i)=>{if(i<=L)x.lineTo(p[0]*W1,p[1]*H1)});const i=Math.floor(L),f=L-i;if(f&&path[i+1])x.lineTo((path[i][0]+(path[i+1][0]-path[i][0])*f)*W1,(path[i][1]+(path[i+1][1]-path[i][1])*f)*H1);x.stroke()}
+   if(k>=1&&ok.disabled&&!win){const K=T();if(K<=3300){win=true;r.disabled=true;done(c,K>=2400?Math.max(1,4-tries):Math.max(1,3-tries),K>=2400?`At ${K.toLocaleString('en-US')} K the light gets across.`:`It gets across, but the fog had cleared well before ${K.toLocaleString('en-US')} K.`)}else{ok.disabled=false;el(c,'.res').textContent=`Still foggy at ${K.toLocaleString('en-US')} K. Loose electrons keep knocking the light aside. Cool it more.`}}}};
+ const lab=()=>{box.querySelector('[data-t]').textContent=T().toLocaleString('en-US')+' K';if(!win)path=null;paintF(performance.now())};r.oninput=()=>{lab();ok.disabled=false};lab();
+ ok.onclick=()=>{tries++;s0=performance.now();ok.disabled=true;if(T()<=3300)path=[[0,.5],[1,.5]];else{path=[[0,.5]];let a=.12;for(let i=0;i<12;i++){path.push([cl(a,.04,.62),.12+.76*rnd()]);a+=(rnd()-.44)*.3}}};c.frame=paintF},
+grav(c,box){box.innerHTML=`<p>Tap the gas to drop a clump of dark matter. Each clump needs enough gas around it to light a star. You have three.</p><canvas role="img" aria-label="A field of gas. Clumps of dark matter pull it together."></canvas><div class="row"><button data-put>Drop one for me</button><button data-rs>New gas</button></div>`;
+ const v=box.querySelector('canvas'),x=v.getContext('2d');let g=[],D=[],end=0,over=false;const N=260,NEED=46,reset=()=>{g=Array.from({length:N},()=>({x:rnd(),y:rnd()*.6,a:0,b:0}));D=[];end=0;over=false;el(c,'.res').textContent=''};reset();
+ const put=(a,b)=>{if(D.length>=3||over)return;D.push({x:a,y:b,n:0,lit:false});if(D.length===3)end=performance.now()+4500};
+ v.onclick=e=>{const r=v.getBoundingClientRect();put((e.clientX-r.x)/r.width,(e.clientY-r.y)/r.width)};v.style.cursor='crosshair';box.querySelector('[data-put]').onclick=()=>put(.1+.8*rnd(),.08+.44*rnd());box.querySelector('[data-rs]').onclick=reset;
+ c.frame=n=>{const w=v.clientWidth;if(!w)return;const d=Math.min(2,devicePixelRatio||1);if(v.width!==Math.round(w*d)){v.width=Math.round(w*d);v.height=Math.round(w*d*.6)}const W1=v.width;x.fillStyle='#16040a';x.fillRect(0,0,W1,v.height);D.forEach(q=>q.n=0);
+  for(const p of g){let b=null,z=.25;for(const q of D){const h=Math.hypot(q.x-p.x,q.y-p.y);if(h<z){z=h;b=q}}if(b){const k=.00016/(z+.05);p.a+=(b.x-p.x)/(z+.01)*k;p.b+=(b.y-p.y)/(z+.01)*k;if(z<.045)b.n++}p.a*=.94;p.b*=.94;p.x+=p.a;p.y+=p.b}
+  for(const q of D){const s=W1*.3;x.globalAlpha=.5;x.drawImage(q.lit?SB:SL,q.x*W1-s/2,q.y*W1-s/2,s,s);x.globalAlpha=1;x.setLineDash([4*d,4*d]);x.strokeStyle='#86d6ff';x.lineWidth=1.5*d;x.beginPath();x.arc(q.x*W1,q.y*W1,W1*.05,0,TAU);x.stroke();x.setLineDash([]);if(!q.lit&&q.n>=NEED)q.lit=true}
+  x.fillStyle='#e0846a';for(const p of g)x.fillRect(p.x*W1,p.y*W1,2.2*d,2.2*d);for(const q of D)if(q.lit){const s=W1*.17;x.drawImage(SB,q.x*W1-s/2,q.y*W1-s/2,s,s);x.fillStyle='#fff8e7';x.beginPath();x.arc(q.x*W1,q.y*W1,W1*.016,0,TAU);x.fill()}
+  if(D.length===3&&!over&&(n>end||D.every(q=>q.lit))){over=true;const k=D.filter(q=>q.lit).length;k?done(c,k,k===3?'All three are shining.':`${k} of 3 lit. The others ran short of gas. Press New gas to try again, spread out and away from the edges.`):el(c,'.res').textContent='None lit. Spread them out, away from the edges, and press New gas.'}}},
+beat(c,box){box.innerHTML='<p>The first tap starts the count. Tap seven more times, one second apart, without looking at the clock.</p><button class="main" data-b style="width:100%;min-height:96px;font-size:24px">Tap</button>';const b=box.querySelector('button');let K=[];
+ const tap=e=>{const n=performance.now();if(K.length&&n-K.at(-1)<150)return;if(!K.length){mode('lin');view='web';t=T0;face();draw()}K.push(n);if(snd)tone(880,.05,.2);b.textContent=K.length<8?8-K.length+' to go':'Done';if(K.length===8){b.disabled=true;mode('now');const s=(K[7]-K[0])/1000,e_=Math.abs(s-7),off=Math.max(e_,.001);done(c,e_<.25?3:e_<.7?2:1,`Your seven seconds lasted ${s.toFixed(2)}. You ran ${s>7?'slow':'fast'}, and at that rate you would be a full second out after ${off>7?'one tap':off<.01?'more than ten minutes':span(7/off/60).replace('less than a minute',Math.round(7/off)+' seconds')}.`)}};b.onpointerdown=tap;b.onkeydown=e=>{if((e.key===' '||e.key==='Enter')&&!e.repeat){e.preventDefault();tap()}}}};
+function reveal(my,T,v){fly(T,v);pins=[[my,'You','#fff8e7','#2b0810'],[T,'It','#86d6ff','#16040a']];face()}
+const setup=c=>{c.live=c.frame=null;el(c,'.ctl').innerHTML='<button class="quiet" data-skip>Just tell me</button>';el(c,'.res').textContent='';PL[c.k](c,el(c,'.pl'))};
+CHP.forEach(c=>{setup(c);if(c.id in SV){el(c,'.rev').hidden=false;el(c,'.res').innerHTML=SV[c.id]?SVGS(SV[c.id])+' Done earlier. Play again if you like.':'You read this one earlier.'}});
+/* moving through the chapters */
+let cur=null,inSt=false,GM=null;const slot=$('dslot'),ph=document.createElement('div');ph.className='dial ph';
+const home=y=>{if(y===inSt)return;inSt=y;const d=$('dial');if(y){d.replaceWith(ph);slot.append(d)}else{ph.replaceWith(d);guess=null;pins=[];d.style.touchAction='pan-y';cur=null;if(m!=='now')face();draw()}};
+const enter=c=>{if(cur===c)return;cur=c;pins=[];GM=null;for(const a of $('dots').children)a.classList.toggle('at',c&&a.dataset.c===c.id);if(c===END_){fly(T0,'gal');gmIdle()}else if(c.k==='dial'&&!el(c,'.rev').hidden)fly(at(c.id==='sun'?'The Sun is born':'Earth dries out'),c.view);else c.sc()};
+const END_={id:'end',k:'end'};
+const see=()=>{const r=$('story').querySelector('.st').getBoundingClientRect(),h=innerHeight,small=innerWidth<=860,y=r.top<h*.45&&r.bottom>h*.4;home(y);if(!y)return;const L=small?h*.62:h*.45;let b=null;for(const a of $('chs').children){const q=a.getBoundingClientRect();if(q.top<=L)b=a}b=b||$('chs').firstChild;enter(CHP[b.dataset.i]||END_)};
+let sq=0;addEventListener('scroll',()=>{if(!sq)sq=requestAnimationFrame(()=>{sq=0;see()})},{passive:true});addEventListener('resize',see);
+$('chs').addEventListener('click',e=>{const b=e.target.closest('button');const a=b?.closest('.cp');if(!a)return;const c=CHP[a.dataset.i];
+ if('skip' in b.dataset){if(!(c.id in SV))SV[c.id]=0;keep();if(guess)fly(guess.T,c.view||'web');el(c,'.res').textContent='';el(c,'.rev').hidden=false;b.remove();c.after?.();tally()}
+ else if('redo' in b.dataset){setup(c);pins=[];c.sc()}
+ else if('end' in b.dataset){hit=b.dataset.end==='1';pins=[];fly(T0+6e9,'gal');cancelAnimationFrame(tw);flying=false;t=T0+5.2e9;rate=1/60;face();play(true)}});
+/* the closing game */
+const POOL=()=>EV.filter(e=>e[3]!=='h'&&e[0]>.1*G&&(e[0]<T0-2e7||e[0]>T0&&e[0]<END));
+const gmIdle=()=>{GM=null;const b=SV._best;$('gm').innerHTML=`<div class="row"><button class="main" id="gmgo">${b?'Play again':'Start the game'}</button></div>`;$('gmr').textContent=b?`Your best: ${b} of 500.`:'';$('gmgo').onclick=()=>{GM={L:POOL().sort(()=>Math.random()-.5).slice(0,5),i:0,s:0};$('gmr').textContent='';round()}};
+function round(){const e=GM.L[GM.i],f=e[0]>T0;startGuess({id:'game',from:f?T0+1:0,T:e[0],f});$('gm').innerHTML=`<p>Round ${GM.i+1} of 5. ${f?'This one is in the future, after midnight.':'Between the Big Bang and now.'}</p><h4>${e[1]}</h4><label for="gmr1">Your guess: <b class="num" id="gmt">–</b></label><input type="range" id="gmr1" min="0" max="1" step="any" value="0"><div class="row"><button class="main" id="gmok" disabled>Lock it in</button></div>`;
+ $('gmr1').oninput=()=>{t=f?T0+1+$('gmr1').value*(FUT-1):$('gmr1').value*T0;draw();gmLive()};
+ $('gmok').onclick=()=>{const my=t,q=mins(my,e[0]),p=Math.max(0,Math.round(100-q/1.8));GM.s+=p;reveal(my,e[0],VW(e)||'web');GM.i++;const last=GM.i===5;if(last&&GM.s>(SV._best||0)){SV._best=GM.s;keep()}
+  $('gm').innerHTML=`<p><b>${p} points.</b> ${e[1]}: ${clock(e[0]).slice(0,-3)}. You were ${span(q)} ${my<e[0]?'early':'late'}.</p><p>${e[2]}</p><div class="row"><button class="main" id="gmn">${last?'See my score':'Next round'}</button></div>`;$('gmr').textContent=`${GM.s} points so far.`;$('gmn').onclick=()=>{pins=[];if(last){const s=GM.s;fly(T0,'gal');gmIdle();$('gmr').textContent=`You scored ${s} of 500. Best: ${SV._best}. ${s>=400?'Superb.':s>=250?'A solid sense of time.':'It gets easier. Try again.'}`}else round()}}}
+const gmLive=()=>{if(!$('gmr1'))return;$('gmr1').value=guess.f?(t-T0)/FUT:t/T0;$('gmt').textContent=clock(t).replace(/\..*/,'');$('gmok').disabled=false};
+const guessed=()=>{if(guess.id==='game')gmLive();else CHP.find(c=>c.id===guess.id)?.live?.()};
+$('again').onclick=()=>{const b=SV._best;SV=b?{_best:b}:{};keep();CHP.forEach(c=>{el(c,'.rev').hidden=true;setup(c)});tally();gmIdle();$('story').scrollIntoView()};
+{const F=$('dial');let on=false;const set=e=>{const r=F.getBoundingClientRect(),a=((Math.atan2(e.clientX-r.x-r.width/2,-(e.clientY-r.y-r.height/2))/TAU)+1)%1;t=guess.f?Math.min(END,T0+1+a*T0):a*T0;draw();guessed()};
+ F.addEventListener('pointerdown',e=>{if(!guess)return;on=true;e.preventDefault();try{F.setPointerCapture(e.pointerId)}catch{}set(e)});F.addEventListener('pointermove',e=>{if(on&&guess)set(e)});for(const n of['pointerup','pointercancel'])F.addEventListener(n,()=>on=false)}
+const readout=()=>{if(!inSt)return;const a=$('time').textContent;if($('srt').textContent!==a)$('srt').textContent=a;const b=guess?'Your guess. The labels are hidden.':$('ago').textContent.replace(/, .*after the Big Bang$/,m_=>/^Now/.test($('ago').textContent)?'':'');if($('sra').textContent!==b)$('sra').textContent=b};
+const storyLoop=n=>{if(inSt){readout();cur?.frame?.(n)}requestAnimationFrame(storyLoop)};
+tally();gmIdle();
+
 const TS=SEC;
 $('bars').innerHTML=[['Homo sapiens',3e5],['Main spread out of Africa',6e4],['Last ice age ends',11700],['Writing',5200],['Telescope',417],['First Moon landing',57]].map(([n,y])=>{const f=y/TS,m=f*1000;return `<li><span>${n}, ${y>=1e4?'about ':''}${y.toLocaleString('en-US')} years ago</span><div class="tr"><i style="width:${f*100}%"></i><b>${m>=10?m.toFixed(0):m.toFixed(1)} ms</b></div></li>`}).join('');
 const birth=$('birth');try{birth.value=localStorage.getItem('cosmic-birth')||1990}catch{}
@@ -622,7 +751,7 @@ birth.max=new Date().getFullYear();birth.oninput=life;life();
 const t00=Date.now(),tick=()=>$('tick').textContent=((Date.now()-t00)/1000/(TS*YR)*1e12).toFixed(1)+' picoseconds';tick();setInterval(tick,1000);
 const ro=new ResizeObserver(()=>{const w=Math.round(cv.clientWidth*Math.min(2,devicePixelRatio||1));if(w&&w!==W){W=cv.width=cv.height=w;paint(scale(t))}});ro.observe(cv);
 const start=d=>{const had=d&&d.t>=0;if(had){t=d.t;m=d.m||(d.log?'log':'lin');view=d.view||'web';hit=d.hit!==false}face();if(had?d.playing:!matchMedia('(prefers-reduced-motion:reduce)').matches)play(true);draw()};
-const hot=window.claude?.hot;hot?.snapshot?.(()=>({t,m,view,hit,playing}));hot?.ready?hot.ready(start):start(hot?.data);live();syncTime();
-window.__cc={scale,clock,EV,T0,END,tab,set(o){play(false);if('m' in o)m=o.m;if('view' in o)view=o.view;if('hit' in o)hit=o.hit;if('t' in o)t=o.t;face();draw()},get:()=>({t,m,view,playing,lap,inc,yaw}),bodies,nowMs,sync:()=>({pe,pErr,synced,wasOff}),altaz,STR};
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({t,m,view,hit,playing}));hot?.ready?hot.ready(start):start(hot?.data);live();syncTime();requestAnimationFrame(storyLoop);if(location.hash)setTimeout(see,300);
+window.__cc={scale,clock,EV,T0,END,tab,set(o){play(false);if('m' in o)m=o.m;if('view' in o)view=o.view;if('hit' in o)hit=o.hit;if('t' in o)t=o.t;face();draw()},get:()=>({t,m,view,playing,lap,inc,yaw,guess:guess&&guess.id,cur:cur&&cur.id,inSt}),bodies,nowMs,sync:()=>({pe,pErr,synced,wasOff}),altaz,STR};
 }
 </script></body></html>
