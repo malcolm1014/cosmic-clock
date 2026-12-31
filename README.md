@@ -12,3 +12,7 @@ All 13.8 billion years of the universe on one 12-hour clock. The Big Bang is at 
 Everything is in `index.html`, with no build step. Open it in a browser, or run `python3 -m http.server`.
 
 Size, temperature and redshift come from a flat expansion model with Planck 2018 values. The pictures are illustrations, not simulations. Sources are linked at the bottom of the page.
+
+## License
+
+[MIT](LICENSE)
